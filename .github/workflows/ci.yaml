@@ -24,12 +24,7 @@ jobs:
           node-version: 24.18.0
       - name: Install Dependencies
         run: npm install --no-fund
-      - parallel:
-          - name: Typecheck
-            run: npm run test:types
-          - name: Lint
-            run: npm run lint
-          - name: Unit Test
-            run: npm run test:unit
-          - name: Build
-            run: npm run build
+      - name: Check (typecheck, lint, test, validate:puzzles, guard:client)
+        run: npm run check
+      - name: Build
+        run: npm run build

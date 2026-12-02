@@ -3,14 +3,14 @@ You are writing a Devvit web application that will be executed on Reddit.com.
 ## Tech Stack
 
 - **Frontend**: React 19, Tailwind CSS 4, Vite
-- **Backend**: Node.js v22 serverless environment (Devvit), Hono, TRPC
-- **Communication**: tRPC v11 for end-to-end type safety
+- **Backend**: Node.js serverless environment (Devvit), Hono
+- **Communication**: plain JSON routes under `/api`, typed by `src/shared/types.ts` (see `src/shared/api.md`)
 
 ## Layout & Architecture
 
 - `/src/server`: **Backend Code**. This runs in a secure, serverless environment.
-  - `trpc.ts`: Defines the API router and procedures.
   - `index.ts`: Main server entry point (Hono app).
+  - `routes/`: Hono routers for `/api` and `/internal` (menu, forms, triggers, scheduler).
   - Access `redis`, `reddit`, and `context` here via `@devvit/web/server`.
 - `/src/client`: **Frontend Code**. This is executed inside of an iFrame on reddit.com
   - To add an entrypoint, create a HTML file and add to the mapping inside of `devvit.json`
@@ -34,9 +34,11 @@ You are writing a Devvit web application that will be executed on Reddit.com.
 
 ## Commands
 
-- `npm run type-check`: Check typescript types
+- `npm run check`: typecheck + lint + test + validate:puzzles + guard:client. Must pass before every commit or handoff.
+- `npm run typecheck`: Check TypeScript types (`tsc --build`)
 - `npm run lint`: Check the linter
-- `npm run test -- my-file-name`: Run tests isolated to a file
+- `npm run test -- my-file-name`: Run vitest, limited to one file
+- `npm run validate:puzzles`: Check `content/puzzles.json`
 
 ## Code Style
 

@@ -156,10 +156,10 @@ How players did on this post's date. These numbers give nothing away, but the UI
 
 | Endpoint | Milestone | What |
 |---|---|---|
-| `/internal/scheduler/daily-post` | M3 | Cron task `daily-post`, `"0 0 * * *"` (00:00 UTC). Creates today's post with `postData: { date }`. |
+| `/internal/scheduler/daily-post` | M3 | Cron task `daily-post`, `"0 * * * *"` (hourly). Creates today's post with `postData: { date }`. Runs after the first are no-ops, and they retry if the 00:00 UTC run failed. |
 | `/internal/menu/post-today` | M3 | Mod menu item "Post today's puzzle". Same as above, by hand. |
 
-Both paths check the `posted:{date}` guard first and refuse to post a date twice. The `devvit.json` shape, confirmed from the config schema, is `"scheduler": { "tasks": { "daily-post": { "endpoint": "...", "cron": "0 0 * * *" } } }`.
+Both paths check the `posted:{date}` guard first and refuse to post a date twice. The `devvit.json` shape, confirmed from the config schema, is `"scheduler": { "tasks": { "daily-post": { "endpoint": "...", "cron": "0 * * * *" } } }`.
 
 ## Redis keys (server lane, all access in `src/server/storage.ts`)
 

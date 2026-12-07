@@ -84,14 +84,14 @@
       { "id": "m4", "from": "kim", "time": "4:13 PM", "text": "Danny eats the jello salad." },
       { "id": "m5", "from": "danny", "time": "4:13 PM", "text": "thats different its tradition bro" },
       { "id": "m6", "from": "grandma", "time": "4:15 PM", "text": "DANNY I CAN SEE THESE MESSAGES LOVE GRANDMA" },
-      { "id": "m7", "from": "linda", "time": "4:16 PM", "text": "Danny, you're bringing rolls. Store-bought is fine 👍" },
+      { "id": "m7", "from": "linda", "time": "4:16 PM", "text": "Danny, please pick up ONE bag of dinner rolls 👍" },
       { "id": "m8", "from": "danny", "time": "4:16 PM", "text": "bet" },
       { "id": "m9", "from": "grandma", "time": "4:18 PM", "text": "WHAT IS BET LOVE GRANDMA" },
       { "id": "m10", "from": "kim", "time": "4:18 PM", "text": "It means yes, Grandma." },
       { "id": "m11", "from": "grandma", "time": "4:20 PM", "text": "ohhh ok bet bet 💅 no cap that jello slaps fr" },
-      { "id": "m12", "from": "danny", "time": "4:21 PM", "text": "kim are you bringing your sad salad again" },
-      { "id": "m13", "from": "kim", "time": "4:22 PM", "text": "It's called kale." },
-      { "id": "m14", "from": "linda", "time": "4:23 PM", "text": "Love you all! Dinner is at 5 sharp 👍" }
+      { "id": "m12", "from": "danny", "time": "5:47 PM", "text": "update instructions unclear i bought 48 rolls bro" },
+      { "id": "m13", "from": "kim", "time": "5:48 PM", "text": "That's twelve rolls each." },
+      { "id": "m14", "from": "linda", "time": "5:50 PM", "text": "Love you all! See you on the 25th, dinner at 5 sharp 👍" }
     ],
     "fakeId": "m11",
     "fakeType": "voice",
@@ -99,7 +99,7 @@
       "Someone doesn't sound like themselves.",
       "Compare Grandma's messages to each other."
     ],
-    "explanation": "Grandma types in ALL CAPS and signs every message LOVE GRANDMA. A lowercase \"no cap that jello slaps fr\" with no sign-off isn't her."
+    "explanation": "Grandma types in ALL CAPS and signs every message LOVE GRANDMA, so the lowercase \"no cap that jello slaps fr\" isn't her. Danny's 48 rolls are real: that's the Reddit meme \"Instructions Unclear.\""
   },
   {
     "date": "2026-12-10",
@@ -109,30 +109,31 @@
       { "id": "hana", "name": "Hana", "avatar": "🤰", "bio": "Revealing her baby's name tonight", "style": "Dramatic... trails off with ... every time" },
       { "id": "omar", "name": "Omar", "avatar": "🧢", "bio": "Hana's brother, thinks he's hilarious", "style": "all lowercase, says lmao constantly" },
       { "id": "bea", "name": "Bea", "avatar": "📚", "bio": "Hana's best friend since kindergarten", "style": "Perfect grammar; a semicolon in every message" },
-      { "id": "vic", "name": "Uncle Vic", "avatar": "📯", "bio": "Forwards every chain message he gets", "style": "Capitalizes Every Single Word Like A Headline" }
+      { "id": "vic", "name": "Uncle Vic", "avatar": "📯", "bio": "Has been on Reddit since 2009", "style": "Capitalizes Every Single Word Like A Headline" }
     ],
     "messages": [
       { "id": "m1", "from": "hana", "time": "7:50 PM", "text": "Okay... the name reveal is at 8:00... nobody knows it... not even Mom..." },
       { "id": "m2", "from": "omar", "time": "7:51 PM", "text": "is it omar jr lmao" },
       { "id": "m3", "from": "bea", "time": "7:51 PM", "text": "I've known her for 25 years; she has never once told me a secret." },
       { "id": "m4", "from": "vic", "time": "7:52 PM", "text": "Is It Too Late To Suggest Victor" },
-      { "id": "m5", "from": "hana", "time": "7:53 PM", "text": "It's not Victor... sorry Uncle Vic..." },
-      { "id": "m6", "from": "omar", "time": "7:54 PM", "text": "my money is on something like river or sky lmao" },
-      { "id": "m7", "from": "bea", "time": "7:55 PM", "text": "Please let it be a classic name; I am begging you." },
-      { "id": "m8", "from": "vic", "time": "7:57 PM", "text": "Already Ordered A Onesie That Says Little Geri, Arrives Thursday" },
-      { "id": "m9", "from": "omar", "time": "7:58 PM", "text": "two minutes lmao i cant take it" },
-      { "id": "m10", "from": "hana", "time": "8:00 PM", "text": "It's time... her name is... GERALDINE... after Grandpa Gerald..." },
-      { "id": "m11", "from": "omar", "time": "8:00 PM", "text": "geraldine lmao i love her already" },
-      { "id": "m12", "from": "bea", "time": "8:01 PM", "text": "It's a classic; I'm actually crying." },
-      { "id": "m13", "from": "vic", "time": "8:02 PM", "text": "Welcome To The Family Little Geraldine" }
+      { "id": "m5", "from": "omar", "time": "7:53 PM", "text": "giving uncle vic gold for that one lmao 🥇" },
+      { "id": "m6", "from": "vic", "time": "7:53 PM", "text": "Edit: Thanks For The Gold, Kind Stranger" },
+      { "id": "m7", "from": "bea", "time": "7:54 PM", "text": "Vic, you can't edit a text; also, Omar is your nephew." },
+      { "id": "m8", "from": "hana", "time": "7:55 PM", "text": "It's not Victor... sorry Uncle Vic..." },
+      { "id": "m9", "from": "vic", "time": "7:57 PM", "text": "Already Ordered A Onesie That Says Little Geri, Arrives Thursday" },
+      { "id": "m10", "from": "omar", "time": "7:58 PM", "text": "two minutes lmao i cant take it" },
+      { "id": "m11", "from": "hana", "time": "8:00 PM", "text": "It's time... her name is... GERALDINE... after Grandpa Gerald..." },
+      { "id": "m12", "from": "omar", "time": "8:00 PM", "text": "geraldine lmao i love her already" },
+      { "id": "m13", "from": "bea", "time": "8:01 PM", "text": "It's a classic; I'm actually crying." },
+      { "id": "m14", "from": "vic", "time": "8:02 PM", "text": "Welcome To The Family Little Geraldine" }
     ],
-    "fakeId": "m8",
+    "fakeId": "m9",
     "fakeType": "knowledge",
     "hints": [
       "Someone is a little too prepared.",
       "What could anyone know before 8:00?"
     ],
-    "explanation": "Hana said nobody knew the name, yet Uncle Vic ordered a \"Little Geri\" onesie three minutes before she revealed it was Geraldine."
+    "explanation": "Hana said nobody knew the name, yet Uncle Vic ordered a \"Little Geri\" onesie three minutes before she revealed it was Geraldine. His \"Edit: Thanks For The Gold, Kind Stranger\" is real: that's the Reddit meme \"Edit: Thanks for the Gold, Kind Stranger!\""
   },
   {
     "date": "2026-12-11",
@@ -149,24 +150,24 @@
       { "id": "m2", "from": "tess", "time": "3:15 PM", "text": "Whatever it is I already love it ❤️❤️❤️" },
       { "id": "m3", "from": "jay", "time": "3:16 PM", "text": "send a pic." },
       { "id": "m4", "from": "mia", "time": "3:18 PM", "text": "ok here it is and before anyone says anything it will grow back" },
-      { "id": "m5", "from": "leo", "time": "3:18 PM", "text": "It appears you have bangs now. That is an observation, not a judgment." },
-      { "id": "m6", "from": "tess", "time": "3:19 PM", "text": "BANGS ❤️❤️❤️ you look like a model" },
-      { "id": "m7", "from": "leo", "time": "3:20 PM", "text": "I must say, 'startled hedgehog' is a remarkably precise description." },
-      { "id": "m8", "from": "mia", "time": "3:20 PM", "text": "jay you have been typing for like two whole minutes and I am scared" },
-      { "id": "m9", "from": "jay", "time": "3:21 PM", "text": "you look like a startled hedgehog." },
-      { "id": "m10", "from": "mia", "time": "3:21 PM", "text": "JAY I will literally remove you from this chat" },
-      { "id": "m11", "from": "tess", "time": "3:22 PM", "text": "a CUTE startled hedgehog ❤️❤️❤️" },
-      { "id": "m12", "from": "leo", "time": "3:23 PM", "text": "For the record, hedgehogs are widely considered adorable." },
-      { "id": "m13", "from": "jay", "time": "3:23 PM", "text": "a startled one though." },
+      { "id": "m5", "from": "jay", "time": "3:18 PM", "text": "thanks, i hate it." },
+      { "id": "m6", "from": "leo", "time": "3:19 PM", "text": "It appears you have bangs now. That is an observation, not a judgment." },
+      { "id": "m7", "from": "tess", "time": "3:19 PM", "text": "BANGS ❤️❤️❤️ you look like a model" },
+      { "id": "m8", "from": "leo", "time": "3:20 PM", "text": "I must say, 'startled hedgehog' is a remarkably precise description." },
+      { "id": "m9", "from": "mia", "time": "3:20 PM", "text": "jay you have been typing for like two whole minutes and I am scared" },
+      { "id": "m10", "from": "jay", "time": "3:21 PM", "text": "you look like a startled hedgehog." },
+      { "id": "m11", "from": "mia", "time": "3:21 PM", "text": "JAY I will literally remove you from this chat" },
+      { "id": "m12", "from": "tess", "time": "3:22 PM", "text": "a CUTE startled hedgehog ❤️❤️❤️" },
+      { "id": "m13", "from": "leo", "time": "3:23 PM", "text": "For the record, hedgehogs are widely considered adorable." },
       { "id": "m14", "from": "mia", "time": "3:24 PM", "text": "I am wearing a hat until march" }
     ],
-    "fakeId": "m7",
+    "fakeId": "m8",
     "fakeType": "timeline",
     "hints": [
       "Someone is reacting to a joke that hasn't been made yet.",
       "Check when the hedgehog joke actually happens."
     ],
-    "explanation": "Leo quotes 'startled hedgehog' a minute before Jay ever says it."
+    "explanation": "Leo quotes 'startled hedgehog' a minute before Jay ever says it. Jay's \"thanks, i hate it\" is real: that's the Reddit meme \"Thanks, I Hate It.\""
   },
   {
     "date": "2026-12-12",
@@ -186,7 +187,7 @@
       { "id": "m5", "from": "ana", "time": "11:06 AM", "text": "I'll drive there!!! Someone else drives back, I'll have no voice left!!!" },
       { "id": "m6", "from": "grace", "time": "11:08 AM", "text": "I can drive back. I'll bring snacks and a phone charger." },
       { "id": "m7", "from": "sol", "time": "11:09 AM", "text": "snacks good" },
-      { "id": "m8", "from": "kev", "time": "11:10 AM", "text": "or I can drive us back, my van fits like eight people haha" },
+      { "id": "m8", "from": "kev", "time": "11:10 AM", "text": "or I can drive us back, my van fits eight people, pic incoming with a banana for scale haha" },
       { "id": "m9", "from": "ana", "time": "11:11 AM", "text": "Should we make matching shirts?!?!!!" },
       { "id": "m10", "from": "grace", "time": "11:12 AM", "text": "Yes. I'll order them tonight. Sizes by 9:00 PM, please." },
       { "id": "m11", "from": "kev", "time": "11:12 AM", "text": "medium haha" },
@@ -199,7 +200,7 @@
       "Someone forgot what they said earlier.",
       "Who said they can't drive?"
     ],
-    "explanation": "Kev said he failed his driving test four times, so he can't offer to drive everyone home in his van."
+    "explanation": "Kev said he failed his driving test four times, so he can't offer to drive everyone home in his van, banana for scale or not. That line nods to the meme \"Banana for Scale.\""
   },
   {
     "date": "2026-12-13",
@@ -218,7 +219,7 @@
       { "id": "m4", "from": "iris", "time": "8:03 AM", "text": "Yes??? And the bathtub??? And the oven???" },
       { "id": "m5", "from": "gus", "time": "8:05 AM", "text": "I'll check the basement and the laundry room. - Gus" },
       { "id": "m6", "from": "dom", "time": "8:05 AM", "text": "checking the stairwell now" },
-      { "id": "m7", "from": "fern", "time": "8:07 AM", "text": "I'm so glad he was just napping in the dryer. Classic Pickles. 🌱" },
+      { "id": "m7", "from": "fern", "time": "8:07 AM", "text": "If it fits, he sits. So glad he was just napping in the dryer. 🌱" },
       { "id": "m8", "from": "iris", "time": "8:08 AM", "text": "What if he got outside??? What if he's on the roof???" },
       { "id": "m9", "from": "dom", "time": "8:10 AM", "text": "stairwell is clear no cat just one sock" },
       { "id": "m10", "from": "gus", "time": "8:12 AM", "text": "Found him. Asleep in dryer #3 on top of somebody's towels. - Gus" },
@@ -232,7 +233,7 @@
       "Someone has the news a little early.",
       "When was Pickles actually found, and by whom?"
     ],
-    "explanation": "Fern mentions Pickles napping in the dryer five minutes before Gus finds him there."
+    "explanation": "Fern mentions Pickles napping in the dryer five minutes before Gus finds him there. Her \"If it fits, he sits\" nods to the cat meme \"If It Fits I Sits.\""
   },
   {
     "date": "2026-12-14",
@@ -252,9 +253,9 @@
       { "id": "m5", "from": "brenda", "time": "10:05 AM", "text": "Thank you, Kyle. Moe, will you be attending? - B" },
       { "id": "m6", "from": "moe", "time": "10:06 AM", "text": "Unfortunately." },
       { "id": "m7", "from": "dana", "time": "10:07 AM", "text": "Cheer up, Moe! My cupcakes will make it worth it. No whisk, no reward!" },
-      { "id": "m8", "from": "kyle", "time": "10:08 AM", "text": "lol moe ur gonna have fun trust" },
-      { "id": "m9", "from": "brenda", "time": "10:10 AM", "text": "We still need someone to run the music. - B" },
-      { "id": "m10", "from": "kyle", "time": "10:11 AM", "text": "I would be honored to curate the music. I have prepared a smooth jazz playlist for this exact occasion." },
+      { "id": "m8", "from": "brenda", "time": "10:10 AM", "text": "We still need someone to run the music. - B" },
+      { "id": "m9", "from": "kyle", "time": "10:10 AM", "text": "ill do it, got a smooth jazz playlist ready 2 go" },
+      { "id": "m10", "from": "brenda", "time": "10:11 AM", "text": "ah, i see you're a man of culture as well" },
       { "id": "m11", "from": "moe", "time": "10:11 AM", "text": "No." },
       { "id": "m12", "from": "dana", "time": "10:12 AM", "text": "I'll bring my speaker! Let's get this party rising, like my dough!" },
       { "id": "m13", "from": "kyle", "time": "10:13 AM", "text": "ok bet ill bring extra chips 4 moe" },
@@ -264,9 +265,9 @@
     "fakeType": "voice",
     "hints": [
       "Someone isn't texting like themselves.",
-      "Look at how Kyle usually spells things."
+      "Check how Brenda ends every message."
     ],
-    "explanation": "Kyle abbreviates everything (u, ur, ill, 4). The polished \"I would be honored to curate the music\" isn't how he texts."
+    "explanation": "Brenda writes formal messages and signs every one \"- B\", so a lowercase \"ah, i see you're a man of culture as well\" with no sign-off isn't her. The line is the meme \"Ah, I See You're a Man of Culture As Well.\""
   },
   {
     "date": "2026-12-15",
@@ -285,9 +286,9 @@
       { "id": "m4", "from": "rory", "time": "9:17 PM", "text": "weird" },
       { "id": "m5", "from": "hugo", "time": "9:18 PM", "text": "Say you're a great catch. Like a fish. ha ha" },
       { "id": "m6", "from": "penny", "time": "9:19 PM", "text": "*you're. Oh, wait. Hugo spelled it right. Never mind." },
-      { "id": "m7", "from": "zara", "time": "9:20 PM", "text": "omg ok hobbies, I literally just watch cooking shows" },
-      { "id": "m8", "from": "rory", "time": "9:20 PM", "text": "say you cook then" },
-      { "id": "m9", "from": "zara", "time": "9:21 PM", "text": "I literally burned water once" },
+      { "id": "m7", "from": "zara", "time": "9:20 PM", "text": "omg ok and my username is LiterallyZara" },
+      { "id": "m8", "from": "rory", "time": "9:20 PM", "text": "username checks out" },
+      { "id": "m9", "from": "zara", "time": "9:21 PM", "text": "omg ok hobbies, I literally just watch cooking shows" },
       { "id": "m10", "from": "hugo", "time": "9:22 PM", "text": "Say you're \"hot\" in the kitchen. ha ha" },
       { "id": "m11", "from": "zara", "time": "9:23 PM", "text": "omg my big sister literally said the same thing, her whole profile is about her lasagna" },
       { "id": "m12", "from": "penny", "time": "9:24 PM", "text": "Just be honest. Honest is attractive." },
@@ -300,7 +301,7 @@
       "Someone's family tree just changed.",
       "Reread how Zara describes herself in her profile."
     ],
-    "explanation": "Zara's profile says she's an only child, so she can't have a big sister with a lasagna-themed profile."
+    "explanation": "Zara's profile says she's an only child, so she can't have a big sister with a lasagna-themed profile. Rory's \"username checks out\" is real: that's the Reddit meme \"Username Checks Out.\""
   },
   {
     "date": "2026-12-16",
@@ -316,8 +317,8 @@
       { "id": "m1", "from": "jess", "time": "11:30 AM", "text": "last night was UNREAL asdfghjkl thank u all for coming" },
       { "id": "m2", "from": "eli", "time": "11:31 AM", "text": "So sad I missed it. Still on the couch with a fever 😷" },
       { "id": "m3", "from": "tara", "time": "11:32 AM", "text": "best party of the year #legendary" },
-      { "id": "m4", "from": "wes", "time": "11:33 AM", "text": "Wes would like to apologize to the table. Wes's dancing days are over." },
-      { "id": "m5", "from": "jess", "time": "11:33 AM", "text": "WES ON THE TABLE asdfghjkl i have it on video" },
+      { "id": "m4", "from": "jess", "time": "11:33 AM", "text": "WES ON THE TABLE asdfghjkl i have it on video" },
+      { "id": "m5", "from": "wes", "time": "11:33 AM", "text": "Wes is in this video and Wes does not like it." },
       { "id": "m6", "from": "eli", "time": "11:34 AM", "text": "Wait, what happened?? Someone tell me everything 😷" },
       { "id": "m7", "from": "tara", "time": "11:35 AM", "text": "where do we even start #chaos" },
       { "id": "m8", "from": "eli", "time": "11:36 AM", "text": "Honestly the cake in the fish tank was the best part 😷" },
@@ -332,7 +333,7 @@
       "Someone knows a detail they shouldn't.",
       "Eli wasn't at the party. What has anyone actually told him?"
     ],
-    "explanation": "Eli missed the party with the flu, yet he brings up the cake in the fish tank before anyone mentions it."
+    "explanation": "Eli missed the party with the flu, yet he brings up the cake in the fish tank before anyone mentions it. Wes's line is real: it nods to the meme \"I'm In This Photo and I Don't Like It.\""
   },
   {
     "date": "2026-12-17",

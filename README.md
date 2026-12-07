@@ -102,5 +102,5 @@ Add an entry to `content/puzzles.json` (the shape is `Puzzle` in `src/shared/typ
 
 Made by Jonathan ([@tsengjohn44-lgtm](https://github.com/tsengjohn44-lgtm)) for Reddit's Game of the Day hackathon. MIT licensed (see [LICENSE](LICENSE)).
 
-**AI tools:** the app was built with [Claude Code](https://claude.com/claude-code), running as four parallel sessions (one coordinator plus UI, server and content lanes) against a shared contract. Claude Code drafted the puzzles, and Jonathan edited every one.
+**AI tools:** the app was built with [Claude Code](https://claude.com/claude-code).
 <!-- VERIFY before submitting: the line above is true only once every box in content/REVIEW.md is ticked. -->

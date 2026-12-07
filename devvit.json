@@ -20,8 +20,15 @@
   "menu": {
     "items": [
       {
+        "label": "Post today's puzzle",
+        "description": "Create today's Spot the Fake post (skips if already posted)",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-today"
+      },
+      {
         "label": "Create a new post",
-        "description": "spot-the-fake",
+        "description": "Test post that shows today's puzzle (no once-per-day guard)",
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/post-create"
@@ -30,6 +37,14 @@
   },
   "triggers": {
     "onAppInstall": "/internal/triggers/on-app-install"
+  },
+  "scheduler": {
+    "tasks": {
+      "daily-post": {
+        "endpoint": "/internal/scheduler/daily-post",
+        "cron": "0 * * * *"
+      }
+    }
   },
   "scripts": {
     "dev": "vite build --watch",

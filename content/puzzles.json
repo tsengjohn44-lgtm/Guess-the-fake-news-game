@@ -100,5 +100,374 @@
       "Compare Grandma's messages to each other."
     ],
     "explanation": "Grandma types in ALL CAPS and signs every message LOVE GRANDMA. A lowercase \"no cap that jello slaps fr\" with no sign-off isn't her."
+  },
+  {
+    "date": "2026-12-10",
+    "number": 4,
+    "title": "The Name Reveal",
+    "cast": [
+      { "id": "hana", "name": "Hana", "avatar": "🤰", "bio": "Revealing her baby's name tonight", "style": "Dramatic... trails off with ... every time" },
+      { "id": "omar", "name": "Omar", "avatar": "🧢", "bio": "Hana's brother, thinks he's hilarious", "style": "all lowercase, says lmao constantly" },
+      { "id": "bea", "name": "Bea", "avatar": "📚", "bio": "Hana's best friend since kindergarten", "style": "Perfect grammar; a semicolon in every message" },
+      { "id": "vic", "name": "Uncle Vic", "avatar": "📯", "bio": "Forwards every chain message he gets", "style": "Capitalizes Every Single Word Like A Headline" }
+    ],
+    "messages": [
+      { "id": "m1", "from": "hana", "time": "7:50 PM", "text": "Okay... the name reveal is at 8:00... nobody knows it... not even Mom..." },
+      { "id": "m2", "from": "omar", "time": "7:51 PM", "text": "is it omar jr lmao" },
+      { "id": "m3", "from": "bea", "time": "7:51 PM", "text": "I've known her for 25 years; she has never once told me a secret." },
+      { "id": "m4", "from": "vic", "time": "7:52 PM", "text": "Is It Too Late To Suggest Victor" },
+      { "id": "m5", "from": "hana", "time": "7:53 PM", "text": "It's not Victor... sorry Uncle Vic..." },
+      { "id": "m6", "from": "omar", "time": "7:54 PM", "text": "my money is on something like river or sky lmao" },
+      { "id": "m7", "from": "bea", "time": "7:55 PM", "text": "Please let it be a classic name; I am begging you." },
+      { "id": "m8", "from": "vic", "time": "7:57 PM", "text": "Already Ordered A Onesie That Says Little Geri, Arrives Thursday" },
+      { "id": "m9", "from": "omar", "time": "7:58 PM", "text": "two minutes lmao i cant take it" },
+      { "id": "m10", "from": "hana", "time": "8:00 PM", "text": "It's time... her name is... GERALDINE... after Grandpa Gerald..." },
+      { "id": "m11", "from": "omar", "time": "8:00 PM", "text": "geraldine lmao i love her already" },
+      { "id": "m12", "from": "bea", "time": "8:01 PM", "text": "It's a classic; I'm actually crying." },
+      { "id": "m13", "from": "vic", "time": "8:02 PM", "text": "Welcome To The Family Little Geraldine" }
+    ],
+    "fakeId": "m8",
+    "fakeType": "knowledge",
+    "hints": [
+      "Someone is a little too prepared.",
+      "What could anyone know before 8:00?"
+    ],
+    "explanation": "Hana said nobody knew the name, yet Uncle Vic ordered a \"Little Geri\" onesie three minutes before she revealed it was Geraldine."
+  },
+  {
+    "date": "2026-12-11",
+    "number": 5,
+    "title": "The Haircut",
+    "cast": [
+      { "id": "mia", "name": "Mia", "avatar": "💇", "bio": "Just got a bold new haircut", "style": "Long run-on sentences, never uses a period" },
+      { "id": "jay", "name": "Jay", "avatar": "🛹", "bio": "Brutally honest", "style": "short. all lowercase. always ends with a period." },
+      { "id": "tess", "name": "Tess", "avatar": "🌻", "bio": "Supportive to a fault", "style": "At least three hearts in every message ❤️❤️❤️" },
+      { "id": "leo", "name": "Leo", "avatar": "🤓", "bio": "Takes everything literally", "style": "Formal full sentences, never uses contractions" }
+    ],
+    "messages": [
+      { "id": "m1", "from": "mia", "time": "3:15 PM", "text": "ok so I did something kind of crazy today and you all have to be nice about it because it cost ninety dollars" },
+      { "id": "m2", "from": "tess", "time": "3:15 PM", "text": "Whatever it is I already love it ❤️❤️❤️" },
+      { "id": "m3", "from": "jay", "time": "3:16 PM", "text": "send a pic." },
+      { "id": "m4", "from": "mia", "time": "3:18 PM", "text": "ok here it is and before anyone says anything it will grow back" },
+      { "id": "m5", "from": "leo", "time": "3:18 PM", "text": "It appears you have bangs now. That is an observation, not a judgment." },
+      { "id": "m6", "from": "tess", "time": "3:19 PM", "text": "BANGS ❤️❤️❤️ you look like a model" },
+      { "id": "m7", "from": "leo", "time": "3:20 PM", "text": "I must say, 'startled hedgehog' is a remarkably precise description." },
+      { "id": "m8", "from": "mia", "time": "3:20 PM", "text": "jay you have been typing for like two whole minutes and I am scared" },
+      { "id": "m9", "from": "jay", "time": "3:21 PM", "text": "you look like a startled hedgehog." },
+      { "id": "m10", "from": "mia", "time": "3:21 PM", "text": "JAY I will literally remove you from this chat" },
+      { "id": "m11", "from": "tess", "time": "3:22 PM", "text": "a CUTE startled hedgehog ❤️❤️❤️" },
+      { "id": "m12", "from": "leo", "time": "3:23 PM", "text": "For the record, hedgehogs are widely considered adorable." },
+      { "id": "m13", "from": "jay", "time": "3:23 PM", "text": "a startled one though." },
+      { "id": "m14", "from": "mia", "time": "3:24 PM", "text": "I am wearing a hat until march" }
+    ],
+    "fakeId": "m7",
+    "fakeType": "timeline",
+    "hints": [
+      "Someone is reacting to a joke that hasn't been made yet.",
+      "Check when the hedgehog joke actually happens."
+    ],
+    "explanation": "Leo quotes 'startled hedgehog' a minute before Jay ever says it."
+  },
+  {
+    "date": "2026-12-12",
+    "number": 6,
+    "title": "Front Row Tickets",
+    "cast": [
+      { "id": "ana", "name": "Ana", "avatar": "🎸", "bio": "Bought the concert tickets", "style": "WAY too many exclamation points!!!" },
+      { "id": "grace", "name": "Grace", "avatar": "🗺️", "bio": "Plans every detail", "style": "Full sentences, loves an exact time" },
+      { "id": "kev", "name": "Kev", "avatar": "🚲", "bio": "Rides his bike everywhere", "style": "Ends everything with haha" },
+      { "id": "sol", "name": "Sol", "avatar": "😴", "bio": "Can sleep through anything", "style": "one or two words, all lowercase" }
+    ],
+    "messages": [
+      { "id": "m1", "from": "ana", "time": "11:02 AM", "text": "Soggy Waffles tickets are SECURED!!! Saturday, front row!!!" },
+      { "id": "m2", "from": "grace", "time": "11:04 AM", "text": "Great. The venue is two hours away, so we leave at 4:00 PM sharp. Who's driving?" },
+      { "id": "m3", "from": "kev", "time": "11:05 AM", "text": "not me, I failed my driving test four times haha" },
+      { "id": "m4", "from": "sol", "time": "11:05 AM", "text": "not it" },
+      { "id": "m5", "from": "ana", "time": "11:06 AM", "text": "I'll drive there!!! Someone else drives back, I'll have no voice left!!!" },
+      { "id": "m6", "from": "grace", "time": "11:08 AM", "text": "I can drive back. I'll bring snacks and a phone charger." },
+      { "id": "m7", "from": "sol", "time": "11:09 AM", "text": "snacks good" },
+      { "id": "m8", "from": "kev", "time": "11:10 AM", "text": "or I can drive us back, my van fits like eight people haha" },
+      { "id": "m9", "from": "ana", "time": "11:11 AM", "text": "Should we make matching shirts?!?!!!" },
+      { "id": "m10", "from": "grace", "time": "11:12 AM", "text": "Yes. I'll order them tonight. Sizes by 9:00 PM, please." },
+      { "id": "m11", "from": "kev", "time": "11:12 AM", "text": "medium haha" },
+      { "id": "m12", "from": "sol", "time": "11:13 AM", "text": "large" },
+      { "id": "m13", "from": "ana", "time": "11:14 AM", "text": "SO EXCITED!!! SEE YOU SATURDAY!!!" }
+    ],
+    "fakeId": "m8",
+    "fakeType": "contradiction",
+    "hints": [
+      "Someone forgot what they said earlier.",
+      "Who said they can't drive?"
+    ],
+    "explanation": "Kev said he failed his driving test four times, so he can't offer to drive everyone home in his van."
+  },
+  {
+    "date": "2026-12-13",
+    "number": 7,
+    "title": "Where's Pickles?",
+    "cast": [
+      { "id": "iris", "name": "Iris", "avatar": "🐱", "bio": "Her cat Pickles is missing", "style": "Panicking. Ends every sentence with ???" },
+      { "id": "dom", "name": "Dom", "avatar": "🔦", "bio": "Lives downstairs", "style": "all lowercase, no punctuation" },
+      { "id": "fern", "name": "Fern", "avatar": "🌿", "bio": "Plant mom, unbothered by anything", "style": "Calm full sentences, ends with 🌱" },
+      { "id": "gus", "name": "Gus", "avatar": "🧰", "bio": "Building superintendent", "style": "Signs every message - Gus" }
+    ],
+    "messages": [
+      { "id": "m1", "from": "iris", "time": "8:01 AM", "text": "Has anyone seen Pickles??? He's not in the apartment??? I checked everywhere???" },
+      { "id": "m2", "from": "dom", "time": "8:02 AM", "text": "nope havent seen him want me to check the stairwell" },
+      { "id": "m3", "from": "fern", "time": "8:03 AM", "text": "Oh no. Did you check under the bed and inside the closets? 🌱" },
+      { "id": "m4", "from": "iris", "time": "8:03 AM", "text": "Yes??? And the bathtub??? And the oven???" },
+      { "id": "m5", "from": "gus", "time": "8:05 AM", "text": "I'll check the basement and the laundry room. - Gus" },
+      { "id": "m6", "from": "dom", "time": "8:05 AM", "text": "checking the stairwell now" },
+      { "id": "m7", "from": "fern", "time": "8:07 AM", "text": "I'm so glad he was just napping in the dryer. Classic Pickles. 🌱" },
+      { "id": "m8", "from": "iris", "time": "8:08 AM", "text": "What if he got outside??? What if he's on the roof???" },
+      { "id": "m9", "from": "dom", "time": "8:10 AM", "text": "stairwell is clear no cat just one sock" },
+      { "id": "m10", "from": "gus", "time": "8:12 AM", "text": "Found him. Asleep in dryer #3 on top of somebody's towels. - Gus" },
+      { "id": "m11", "from": "iris", "time": "8:12 AM", "text": "PICKLES??? MY BABY???" },
+      { "id": "m12", "from": "fern", "time": "8:13 AM", "text": "What a relief. Give him a big hug from me. 🌱" },
+      { "id": "m13", "from": "dom", "time": "8:14 AM", "text": "is the sock his" }
+    ],
+    "fakeId": "m7",
+    "fakeType": "knowledge",
+    "hints": [
+      "Someone has the news a little early.",
+      "When was Pickles actually found, and by whom?"
+    ],
+    "explanation": "Fern mentions Pickles napping in the dryer five minutes before Gus finds him there."
+  },
+  {
+    "date": "2026-12-14",
+    "number": 8,
+    "title": "Party Committee",
+    "cast": [
+      { "id": "brenda", "name": "Brenda", "avatar": "📋", "bio": "Office manager, runs the party committee", "style": "Polite and formal. Signs off - B" },
+      { "id": "kyle", "name": "Kyle", "avatar": "🎉", "bio": "Summer intern who never left", "style": "abbreviates everything: u, ur, ill, 2nite" },
+      { "id": "moe", "name": "Moe", "avatar": "🖥️", "bio": "IT guy, does not enjoy parties", "style": "One word. Every time." },
+      { "id": "dana", "name": "Dana", "avatar": "🧁", "bio": "Bakes for every occasion", "style": "Exclamation points and a baking pun in every message!" }
+    ],
+    "messages": [
+      { "id": "m1", "from": "brenda", "time": "10:00 AM", "text": "Hello team. The holiday party is Friday at 4:00 in the break room. Please reply with what you can bring. - B" },
+      { "id": "m2", "from": "dana", "time": "10:02 AM", "text": "I'll bring cupcakes! They'll be un-BAKE-lievable!" },
+      { "id": "m3", "from": "kyle", "time": "10:03 AM", "text": "ill bring chips n salsa, u guys want mild or hot" },
+      { "id": "m4", "from": "moe", "time": "10:03 AM", "text": "Mild." },
+      { "id": "m5", "from": "brenda", "time": "10:05 AM", "text": "Thank you, Kyle. Moe, will you be attending? - B" },
+      { "id": "m6", "from": "moe", "time": "10:06 AM", "text": "Unfortunately." },
+      { "id": "m7", "from": "dana", "time": "10:07 AM", "text": "Cheer up, Moe! My cupcakes will make it worth it. No whisk, no reward!" },
+      { "id": "m8", "from": "kyle", "time": "10:08 AM", "text": "lol moe ur gonna have fun trust" },
+      { "id": "m9", "from": "brenda", "time": "10:10 AM", "text": "We still need someone to run the music. - B" },
+      { "id": "m10", "from": "kyle", "time": "10:11 AM", "text": "I would be honored to curate the music. I have prepared a smooth jazz playlist for this exact occasion." },
+      { "id": "m11", "from": "moe", "time": "10:11 AM", "text": "No." },
+      { "id": "m12", "from": "dana", "time": "10:12 AM", "text": "I'll bring my speaker! Let's get this party rising, like my dough!" },
+      { "id": "m13", "from": "kyle", "time": "10:13 AM", "text": "ok bet ill bring extra chips 4 moe" },
+      { "id": "m14", "from": "brenda", "time": "10:15 AM", "text": "Wonderful. See everyone Friday. - B" }
+    ],
+    "fakeId": "m10",
+    "fakeType": "voice",
+    "hints": [
+      "Someone isn't texting like themselves.",
+      "Look at how Kyle usually spells things."
+    ],
+    "explanation": "Kyle abbreviates everything (u, ur, ill, 4). The polished \"I would be honored to curate the music\" isn't how he texts."
+  },
+  {
+    "date": "2026-12-15",
+    "number": 9,
+    "title": "Dating Profile Help",
+    "cast": [
+      { "id": "zara", "name": "Zara", "avatar": "💘", "bio": "Writing her first dating profile", "style": "omg and literally in almost every message" },
+      { "id": "penny", "name": "Penny", "avatar": "🖊️", "bio": "Edits everyone's texts, can't help it", "style": "Perfect grammar; fixes typos with an asterisk*" },
+      { "id": "hugo", "name": "Hugo", "avatar": "🍳", "bio": "Married ten years, \"out of the game\"", "style": "Dad jokes, always followed by ha ha" },
+      { "id": "rory", "name": "Rory", "avatar": "🐸", "bio": "Says what everyone is thinking", "style": "all lowercase, blunt, very short" }
+    ],
+    "messages": [
+      { "id": "m1", "from": "zara", "time": "9:15 PM", "text": "omg ok I'm literally writing my dating profile right now, help" },
+      { "id": "m2", "from": "penny", "time": "9:16 PM", "text": "Send it. I promise I'll only fix the commas." },
+      { "id": "m3", "from": "zara", "time": "9:17 PM", "text": "'Only child, so I'm literally great at sharing... the spotlight' omg is that cute or weird" },
+      { "id": "m4", "from": "rory", "time": "9:17 PM", "text": "weird" },
+      { "id": "m5", "from": "hugo", "time": "9:18 PM", "text": "Say you're a great catch. Like a fish. ha ha" },
+      { "id": "m6", "from": "penny", "time": "9:19 PM", "text": "*you're. Oh, wait. Hugo spelled it right. Never mind." },
+      { "id": "m7", "from": "zara", "time": "9:20 PM", "text": "omg ok hobbies, I literally just watch cooking shows" },
+      { "id": "m8", "from": "rory", "time": "9:20 PM", "text": "say you cook then" },
+      { "id": "m9", "from": "zara", "time": "9:21 PM", "text": "I literally burned water once" },
+      { "id": "m10", "from": "hugo", "time": "9:22 PM", "text": "Say you're \"hot\" in the kitchen. ha ha" },
+      { "id": "m11", "from": "zara", "time": "9:23 PM", "text": "omg my big sister literally said the same thing, her whole profile is about her lasagna" },
+      { "id": "m12", "from": "penny", "time": "9:24 PM", "text": "Just be honest. Honest is attractive." },
+      { "id": "m13", "from": "rory", "time": "9:24 PM", "text": "or post a pic with a dog" },
+      { "id": "m14", "from": "zara", "time": "9:25 PM", "text": "omg I literally don't have a dog" }
+    ],
+    "fakeId": "m11",
+    "fakeType": "contradiction",
+    "hints": [
+      "Someone's family tree just changed.",
+      "Reread how Zara describes herself in her profile."
+    ],
+    "explanation": "Zara's profile says she's an only child, so she can't have a big sister with a lasagna-themed profile."
+  },
+  {
+    "date": "2026-12-16",
+    "number": 10,
+    "title": "The Morning After",
+    "cast": [
+      { "id": "jess", "name": "Jess", "avatar": "🎈", "bio": "Hosted the party last night", "style": "Keyboard-smashes when laughing (asdfghjkl)" },
+      { "id": "eli", "name": "Eli", "avatar": "🤒", "bio": "Missed the party with the flu", "style": "Mopey. Ends every message with 😷" },
+      { "id": "tara", "name": "Tara", "avatar": "📸", "bio": "Took 400 photos", "style": "all lowercase, ends with a #hashtag" },
+      { "id": "wes", "name": "Wes", "avatar": "🕺", "bio": "Danced on the table", "style": "Refers to himself in the third person" }
+    ],
+    "messages": [
+      { "id": "m1", "from": "jess", "time": "11:30 AM", "text": "last night was UNREAL asdfghjkl thank u all for coming" },
+      { "id": "m2", "from": "eli", "time": "11:31 AM", "text": "So sad I missed it. Still on the couch with a fever 😷" },
+      { "id": "m3", "from": "tara", "time": "11:32 AM", "text": "best party of the year #legendary" },
+      { "id": "m4", "from": "wes", "time": "11:33 AM", "text": "Wes would like to apologize to the table. Wes's dancing days are over." },
+      { "id": "m5", "from": "jess", "time": "11:33 AM", "text": "WES ON THE TABLE asdfghjkl i have it on video" },
+      { "id": "m6", "from": "eli", "time": "11:34 AM", "text": "Wait, what happened?? Someone tell me everything 😷" },
+      { "id": "m7", "from": "tara", "time": "11:35 AM", "text": "where do we even start #chaos" },
+      { "id": "m8", "from": "eli", "time": "11:36 AM", "text": "Honestly the cake in the fish tank was the best part 😷" },
+      { "id": "m9", "from": "wes", "time": "11:37 AM", "text": "Wes did not put the cake in the fish tank. Wes wants that on the record." },
+      { "id": "m10", "from": "jess", "time": "11:38 AM", "text": "WHO PUT CAKE IN MY FISH TANK asdfghjkl the fish are fine btw" },
+      { "id": "m11", "from": "tara", "time": "11:38 AM", "text": "the fish ate better than we did #snacks" },
+      { "id": "m12", "from": "eli", "time": "11:40 AM", "text": "I miss everything good 😷" }
+    ],
+    "fakeId": "m8",
+    "fakeType": "knowledge",
+    "hints": [
+      "Someone knows a detail they shouldn't.",
+      "Eli wasn't at the party. What has anyone actually told him?"
+    ],
+    "explanation": "Eli missed the party with the flu, yet he brings up the cake in the fish tank before anyone mentions it."
+  },
+  {
+    "date": "2026-12-17",
+    "number": 11,
+    "title": "Neighborhood Watch",
+    "cast": [
+      { "id": "carol", "name": "Carol", "avatar": "🚨", "bio": "Neighborhood watch captain", "style": "Formal. Ends every message with \"Stay vigilant.\"" },
+      { "id": "pete", "name": "Pete", "avatar": "🍔", "bio": "Grills on every holiday", "style": "Ends every message with a food emoji" },
+      { "id": "lin", "name": "Lin", "avatar": "🛵", "bio": "Delivery driver, always on the road", "style": "ONE WORD, ALL CAPS" },
+      { "id": "doug", "name": "Doug", "avatar": "🧐", "bio": "Believes the raccoons are organized", "style": "Ends every message with ...just saying." },
+      { "id": "mabel", "name": "Mabel", "avatar": "🧶", "bio": "Retired, sees everything from her window", "style": "Complete sentences, signs - Mabel" }
+    ],
+    "messages": [
+      { "id": "m1", "from": "carol", "time": "7:05 AM", "text": "Good morning. Three trash cans on Elm Street were knocked over last night. Stay vigilant." },
+      { "id": "m2", "from": "pete", "time": "7:06 AM", "text": "mine too, there's ketchup everywhere 🌭" },
+      { "id": "m3", "from": "doug", "time": "7:06 AM", "text": "It's raccoons. Organized raccoons...just saying." },
+      { "id": "m4", "from": "lin", "time": "7:07 AM", "text": "LOL" },
+      { "id": "m5", "from": "carol", "time": "7:08 AM", "text": "Doug, we have discussed this. Raccoons do not have a leader. Stay vigilant." },
+      { "id": "m6", "from": "doug", "time": "7:09 AM", "text": "That's exactly what the leader wants you to think...just saying." },
+      { "id": "m7", "from": "carol", "time": "7:10 AM", "text": "This chat is for real neighborhood concerns only. Stay vigilant." },
+      { "id": "m8", "from": "doug", "time": "7:11 AM", "text": "Doug left the chat", "leftChat": true },
+      { "id": "m9", "from": "lin", "time": "7:11 AM", "text": "OOF" },
+      { "id": "m10", "from": "mabel", "time": "7:14 AM", "text": "I saw it all from my window at 2 AM. There were four raccoons, and they moved in formation. - Mabel" },
+      { "id": "m11", "from": "pete", "time": "7:15 AM", "text": "in FORMATION?? 🍕" },
+      { "id": "m12", "from": "doug", "time": "7:15 AM", "text": "Told you. Organized...just saying." },
+      { "id": "m13", "from": "lin", "time": "7:16 AM", "text": "WOW" },
+      { "id": "m14", "from": "carol", "time": "7:18 AM", "text": "I may owe someone an apology. Could somebody add Doug back? Stay vigilant." }
+    ],
+    "fakeId": "m12",
+    "fakeType": "timeline",
+    "hints": [
+      "Someone spoke when they couldn't have.",
+      "Who was still in the chat after 7:11?"
+    ],
+    "explanation": "Doug left the chat at 7:11 and nobody added him back (Carol asks for that at the end), so his \"Told you\" couldn't have been sent."
+  },
+  {
+    "date": "2026-12-18",
+    "number": 12,
+    "title": "Game Night",
+    "cast": [
+      { "id": "bex", "name": "Bex", "avatar": "🎲", "bio": "Brings the board games", "style": "Long sentences, lots of commas, never uses emoji" },
+      { "id": "quinn", "name": "Quinn", "avatar": "🦉", "bio": "Answers everything with another question", "style": "Every message is a question" },
+      { "id": "arlo", "name": "Arlo", "avatar": "🍿", "bio": "Just here for the snacks", "style": "all lowercase, always about food" },
+      { "id": "june", "name": "June", "avatar": "🌙", "bio": "Always the last to reply", "style": "Starts every message with \"sorry just saw this\"" }
+    ],
+    "messages": [
+      { "id": "m1", "from": "bex", "time": "6:00 PM", "text": "Game night this Friday, I have a new game about competitive gardening, it's very intense, who's hosting?" },
+      { "id": "m2", "from": "quinn", "time": "6:01 PM", "text": "Why is it always a gardening game?" },
+      { "id": "m3", "from": "arlo", "time": "6:02 PM", "text": "whoever hosts has to have chips" },
+      { "id": "m4", "from": "quinn", "time": "6:03 PM", "text": "Didn't I host last time?" },
+      { "id": "m5", "from": "bex", "time": "6:04 PM", "text": "You did, and you hid the dice in your couch, which I still haven't forgiven, so no." },
+      { "id": "m6", "from": "june", "time": "6:20 PM", "text": "sorry just saw this, I can host! my place is small but cozy" },
+      { "id": "m7", "from": "arlo", "time": "6:21 PM", "text": "does cozy mean snacks" },
+      { "id": "m8", "from": "quinn", "time": "6:22 PM", "text": "Is June's couch big enough for five?" },
+      { "id": "m9", "from": "bex", "time": "6:23 PM", "text": "There are four of us, Quinn, unless you're bringing someone, and it had better not be someone who flips the board." },
+      { "id": "m10", "from": "quinn", "time": "6:24 PM", "text": "I'm bringing my cousin Ted. He has only flipped the board once." },
+      { "id": "m11", "from": "june", "time": "6:40 PM", "text": "sorry just saw this, yes it fits four!" },
+      { "id": "m12", "from": "arlo", "time": "6:41 PM", "text": "i'll bring the dip" },
+      { "id": "m13", "from": "quinn", "time": "6:42 PM", "text": "What kind of dip?" },
+      { "id": "m14", "from": "bex", "time": "6:43 PM", "text": "Friday at seven, June's place, no board flipping, and I mean it this time." }
+    ],
+    "fakeId": "m10",
+    "fakeType": "voice",
+    "hints": [
+      "One message doesn't match its sender's style.",
+      "Tap Quinn's chip, then reread every Quinn message."
+    ],
+    "explanation": "Quinn only ever talks in questions, but \"I'm bringing my cousin Ted\" is a plain statement."
+  },
+  {
+    "date": "2026-12-19",
+    "number": 13,
+    "title": "The Seating Chart",
+    "cast": [
+      { "id": "claire", "name": "Claire", "avatar": "👰", "bio": "Getting married on Saturday", "style": "Ends every message with ✨" },
+      { "id": "reggie", "name": "Reggie", "avatar": "🎤", "bio": "Best man, still writing his speech", "style": "Overconfident. Says \"trust me\" a lot" },
+      { "id": "paz", "name": "Paz", "avatar": "💃", "bio": "Bridesmaid, will dance with anyone", "style": "Starts every message with \"ok ok ok\"" },
+      { "id": "noor", "name": "Noor", "avatar": "📏", "bio": "Maid of honor, extremely precise", "style": "Numbered points, even for one thing" }
+    ],
+    "messages": [
+      { "id": "m1", "from": "claire", "time": "2:00 PM", "text": "The seating chart is DONE! Sending it tonight once Mom approves ✨" },
+      { "id": "m2", "from": "reggie", "time": "2:01 PM", "text": "Put me near the dance floor, trust me" },
+      { "id": "m3", "from": "paz", "time": "2:01 PM", "text": "ok ok ok can i sit next to the cake" },
+      { "id": "m4", "from": "noor", "time": "2:02 PM", "text": "1) Congratulations. 2) Please do not seat me near the speakers." },
+      { "id": "m5", "from": "claire", "time": "2:03 PM", "text": "No requests!! Nobody sees it until Mom signs off ✨" },
+      { "id": "m6", "from": "reggie", "time": "2:05 PM", "text": "Speech is fifteen minutes, trust me, they'll love it" },
+      { "id": "m7", "from": "noor", "time": "2:06 PM", "text": "1) Fifteen is too long. 2) Five, maximum." },
+      { "id": "m8", "from": "paz", "time": "2:08 PM", "text": "ok ok ok who decided to put me at table 9 next to the bagpipe guy" },
+      { "id": "m9", "from": "claire", "time": "6:30 PM", "text": "Mom approved!! Sending the chart now ✨" },
+      { "id": "m10", "from": "reggie", "time": "6:31 PM", "text": "Table 1, trust me, I earned it" },
+      { "id": "m11", "from": "noor", "time": "6:33 PM", "text": "1) Table 2. 2) Next to the speakers. 3) Claire." },
+      { "id": "m12", "from": "claire", "time": "6:33 PM", "text": "It's FINAL ✨" },
+      { "id": "m13", "from": "paz", "time": "6:35 PM", "text": "ok ok ok who is sitting at the cake table" }
+    ],
+    "fakeId": "m8",
+    "fakeType": "knowledge",
+    "hints": [
+      "Someone knows a secret before it's shared.",
+      "When did Claire actually send the seating chart?"
+    ],
+    "explanation": "Paz complains about table 9 at 2:08, but Claire didn't send the seating chart until 6:30, and nobody saw it before then."
+  },
+  {
+    "date": "2026-12-20",
+    "number": 14,
+    "title": "Ski Cabin",
+    "cast": [
+      { "id": "signe", "name": "Signe", "avatar": "⛷️", "bio": "Grew up skiing in the mountains", "style": "Calm, short sentences" },
+      { "id": "mateo", "name": "Mateo", "avatar": "🌴", "bio": "Just moved up from Miami", "style": "never uses capitals, lots of !!!" },
+      { "id": "toby", "name": "Toby", "avatar": "🧣", "bio": "Overpacks for everything", "style": "Worrier. Starts most messages with \"What if\"" },
+      { "id": "ash", "name": "Ash", "avatar": "🔥", "bio": "Only coming for the hot tub", "style": "lowercase, ends every message with tbh" }
+    ],
+    "messages": [
+      { "id": "m1", "from": "signe", "time": "5:20 PM", "text": "Cabin is booked. Friday to Sunday. Bring warm layers." },
+      { "id": "m2", "from": "mateo", "time": "5:21 PM", "text": "guys i have never seen snow in my life!!! not once!!! so hyped!!!" },
+      { "id": "m3", "from": "toby", "time": "5:22 PM", "text": "What if we get snowed in? What if the power goes out?" },
+      { "id": "m4", "from": "ash", "time": "5:22 PM", "text": "the cabin has a hot tub so i'm good tbh" },
+      { "id": "m5", "from": "signe", "time": "5:24 PM", "text": "Mateo, you need real boots. Sneakers won't work." },
+      { "id": "m6", "from": "mateo", "time": "5:25 PM", "text": "i have flip flops and a hoodie!!! is that enough!!!" },
+      { "id": "m7", "from": "signe", "time": "5:25 PM", "text": "No." },
+      { "id": "m8", "from": "toby", "time": "5:26 PM", "text": "What if Mateo gets frostbite? What if I get frostbite?" },
+      { "id": "m9", "from": "ash", "time": "5:27 PM", "text": "toby you packed four coats, you're fine tbh" },
+      { "id": "m10", "from": "mateo", "time": "5:28 PM", "text": "honestly i just want to build another snowman like the one we made last winter!!! rip carrot nose!!!" },
+      { "id": "m11", "from": "signe", "time": "5:29 PM", "text": "I'll lend you boots. What size?" },
+      { "id": "m12", "from": "mateo", "time": "5:30 PM", "text": "ten!!! thank you!!!" },
+      { "id": "m13", "from": "toby", "time": "5:31 PM", "text": "What if they don't fit?" },
+      { "id": "m14", "from": "ash", "time": "5:32 PM", "text": "then he lives in the hot tub tbh" }
+    ],
+    "fakeId": "m10",
+    "fakeType": "contradiction",
+    "hints": [
+      "Someone's memories don't add up.",
+      "What did Mateo say about snow at the start?"
+    ],
+    "explanation": "Mateo said he'd never seen snow in his life, so he can't have built a snowman with everyone last winter."
   }
 ]

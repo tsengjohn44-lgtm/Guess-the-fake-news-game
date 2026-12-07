@@ -1,1 +1,104 @@
-[]
+[
+  {
+    "date": "2026-12-07",
+    "number": 1,
+    "title": "The Pad Thai Incident",
+    "cast": [
+      { "id": "priya", "name": "Priya", "avatar": "🍜", "bio": "Labels everything in the fridge", "style": "Full sentences, perfect punctuation, a little passive-aggressive" },
+      { "id": "theo", "name": "Theo", "avatar": "🛋️", "bio": "Grad student, almost never home", "style": "all lowercase, no punctuation" },
+      { "id": "jules", "name": "Jules", "avatar": "🎧", "bio": "Works night shifts at the hospital", "style": "ALL CAPS, ALL THE TIME" },
+      { "id": "marcus", "name": "Marcus", "avatar": "🐶", "bio": "Owns Biscuit, a very clever dog", "style": "Ends every message with an emoji" }
+    ],
+    "messages": [
+      { "id": "m1", "from": "priya", "time": "6:02 PM", "text": "Did someone eat my pad thai? It was labeled. In marker. With my full name." },
+      { "id": "m2", "from": "theo", "time": "6:04 PM", "text": "not me ive been at my parents since friday morning back tonight" },
+      { "id": "m3", "from": "jules", "time": "6:05 PM", "text": "I WORKED DOUBLES ALL WEEKEND I HAVEN'T OPENED THAT FRIDGE SINCE THURSDAY" },
+      { "id": "m4", "from": "marcus", "time": "6:06 PM", "text": "wasn't me, I don't even like pad thai 🙃" },
+      { "id": "m5", "from": "priya", "time": "6:08 PM", "text": "Somebody ate it. The container is in the sink. Rinsed. Which is somehow worse." },
+      { "id": "m6", "from": "theo", "time": "6:09 PM", "text": "rinsed is crazy thats premeditated" },
+      { "id": "m7", "from": "jules", "time": "6:09 PM", "text": "WHO RINSES THE EVIDENCE" },
+      { "id": "m8", "from": "marcus", "time": "6:11 PM", "text": "ok so Biscuit has been acting weird all day 🐶" },
+      { "id": "m9", "from": "priya", "time": "6:12 PM", "text": "Biscuit cannot open a fridge, Marcus." },
+      { "id": "m10", "from": "marcus", "time": "6:12 PM", "text": "he figured out the freezer last month 😬" },
+      { "id": "m11", "from": "theo", "time": "6:14 PM", "text": "lowkey i heard someone in our kitchen microwaving something at like 2am saturday" },
+      { "id": "m12", "from": "jules", "time": "6:15 PM", "text": "MARCUS SMELL THE DOG'S BREATH RIGHT NOW" },
+      { "id": "m13", "from": "marcus", "time": "6:16 PM", "text": "...it smells like peanuts 😳" },
+      { "id": "m14", "from": "priya", "time": "6:17 PM", "text": "I'm buying a lock for my shelf. And a camera. Possibly a moat." }
+    ],
+    "fakeId": "m11",
+    "fakeType": "contradiction",
+    "hints": [
+      "Someone's weekend story has a hole in it.",
+      "Where did Theo say he spent the weekend?"
+    ],
+    "explanation": "Theo said he'd been at his parents' since Friday morning, so he couldn't have heard someone in their kitchen at 2 AM on Saturday."
+  },
+  {
+    "date": "2026-12-08",
+    "number": 2,
+    "title": "Secret Santa",
+    "cast": [
+      { "id": "nadia", "name": "Nadia", "avatar": "🎅", "bio": "Self-appointed Secret Santa organizer", "style": "Exclamation points on everything!! Loves a numbered list" },
+      { "id": "ben", "name": "Ben", "avatar": "🧦", "bio": "Thinks $20 is a lot for a gift", "style": "One-word replies, always" },
+      { "id": "lou", "name": "Lou", "avatar": "🦄", "bio": "Already bought gifts for everyone, just in case", "style": "all lowercase, ends every message with lol" },
+      { "id": "ravi", "name": "Ravi", "avatar": "🎲", "bio": "Rules lawyer", "style": "Starts every message with \"Technically\"" }
+    ],
+    "messages": [
+      { "id": "m1", "from": "nadia", "time": "7:30 PM", "text": "SECRET SANTA TIME!! Rules: 1) $20 limit 2) Names drawn tonight 3) Gifts on Friday the 18th!!" },
+      { "id": "m2", "from": "ben", "time": "7:31 PM", "text": "Twenty?" },
+      { "id": "m3", "from": "lou", "time": "7:31 PM", "text": "i already bought gifts for everyone lol" },
+      { "id": "m4", "from": "ravi", "time": "7:32 PM", "text": "Technically, with sales tax, a $20 limit is more like $18.50 of gift." },
+      { "id": "m5", "from": "nadia", "time": "7:33 PM", "text": "Ravi please!! Ben, it's a LIMIT, not a goal!!" },
+      { "id": "m6", "from": "ben", "time": "7:33 PM", "text": "Fine." },
+      { "id": "m7", "from": "lou", "time": "7:34 PM", "text": "ben you can have one of my extra candles lol" },
+      { "id": "m8", "from": "ravi", "time": "7:35 PM", "text": "Technically, regifting a candle breaks the spirit of rule 1." },
+      { "id": "m9", "from": "nadia", "time": "7:38 PM", "text": "Names are drawn!! Ravi, you have Ben!! Wait. That was supposed to be a DM!!" },
+      { "id": "m10", "from": "ravi", "time": "7:39 PM", "text": "Technically, the whole draw is now void." },
+      { "id": "m11", "from": "ben", "time": "7:39 PM", "text": "Ben left the chat", "leftChat": true },
+      { "id": "m12", "from": "nadia", "time": "7:40 PM", "text": "Redrawing!! Ben is still in, he just doesn't know it yet!!" },
+      { "id": "m13", "from": "ben", "time": "7:40 PM", "text": "No." },
+      { "id": "m14", "from": "lou", "time": "7:41 PM", "text": "someone add ben back so he can say no in person lol" }
+    ],
+    "fakeId": "m13",
+    "fakeType": "timeline",
+    "hints": [
+      "Someone said something they had no way to say.",
+      "Check who was still in the chat at the end."
+    ],
+    "explanation": "Ben left the chat at 7:39 and nobody added him back, so his \"No.\" at 7:40 couldn't have been sent."
+  },
+  {
+    "date": "2026-12-09",
+    "number": 3,
+    "title": "Christmas Dinner Duty",
+    "cast": [
+      { "id": "grandma", "name": "Grandma Rose", "avatar": "👵", "bio": "Just got her first smartphone", "style": "ALL CAPS, signs every message LOVE GRANDMA" },
+      { "id": "linda", "name": "Mom", "avatar": "🌷", "bio": "Runs the family calendar", "style": "Full sentences, ends every message with 👍" },
+      { "id": "danny", "name": "Danny", "avatar": "🎮", "bio": "College sophomore, home for break", "style": "all lowercase, no punctuation, says bro a lot" },
+      { "id": "kim", "name": "Kim", "avatar": "🐈", "bio": "Danny's older sister, the responsible one", "style": "Short and dry. Always ends with a period." }
+    ],
+    "messages": [
+      { "id": "m1", "from": "linda", "time": "4:10 PM", "text": "Christmas dinner is at our house this year! Everyone brings one dish 👍" },
+      { "id": "m2", "from": "grandma", "time": "4:12 PM", "text": "I WILL BRING MY FAMOUS JELLO SALAD LOVE GRANDMA" },
+      { "id": "m3", "from": "danny", "time": "4:12 PM", "text": "bro nobody eats the jello salad" },
+      { "id": "m4", "from": "kim", "time": "4:13 PM", "text": "Danny eats the jello salad." },
+      { "id": "m5", "from": "danny", "time": "4:13 PM", "text": "thats different its tradition bro" },
+      { "id": "m6", "from": "grandma", "time": "4:15 PM", "text": "DANNY I CAN SEE THESE MESSAGES LOVE GRANDMA" },
+      { "id": "m7", "from": "linda", "time": "4:16 PM", "text": "Danny, you're bringing rolls. Store-bought is fine 👍" },
+      { "id": "m8", "from": "danny", "time": "4:16 PM", "text": "bet" },
+      { "id": "m9", "from": "grandma", "time": "4:18 PM", "text": "WHAT IS BET LOVE GRANDMA" },
+      { "id": "m10", "from": "kim", "time": "4:18 PM", "text": "It means yes, Grandma." },
+      { "id": "m11", "from": "grandma", "time": "4:20 PM", "text": "ohhh ok bet bet 💅 no cap that jello slaps fr" },
+      { "id": "m12", "from": "danny", "time": "4:21 PM", "text": "kim are you bringing your sad salad again" },
+      { "id": "m13", "from": "kim", "time": "4:22 PM", "text": "It's called kale." },
+      { "id": "m14", "from": "linda", "time": "4:23 PM", "text": "Love you all! Dinner is at 5 sharp 👍" }
+    ],
+    "fakeId": "m11",
+    "fakeType": "voice",
+    "hints": [
+      "Someone doesn't sound like themselves.",
+      "Compare Grandma's messages to each other."
+    ],
+    "explanation": "Grandma types in ALL CAPS and signs every message LOVE GRANDMA. A lowercase \"no cap that jello slaps fr\" with no sign-off isn't her."
+  }
+]

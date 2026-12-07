@@ -98,7 +98,7 @@ If a worker needs the contract to change (a new field, a new route), it **stops 
 |---|---|---|---|---|
 | **M1** Wed 6–8 PM | template, contract, worktrees; merge and playtest | ChatView, CastBar, GuessBar, HintBanner, basic reveal against the mock | `GET /api/puzzle` returns one hardcoded puzzle with server-only fields stripped; `POST /api/guess` stub | first 3 puzzles in `puzzles.json`; validator script |
 | **M2** Sat 7–10 PM | merge, playtest, check that the answer isn't in the network tab | call the real API; save and restore play state; ResultScreen with score | real guess checking, Redis play state, one scored play per day, hints | puzzles up to 7 total; validator covers every rule in section 5 |
-| **M3** Sun 2–6 PM | daily post check, friend playtest, triage the bugs it finds | leaderboard and stats screens, share text, typing indicator, reveal animation, loading and error states, 375px pass | daily post job + mod menu fallback, leaderboard, streaks, stats | fill the bank to Dec 18; README |
+| **M3** Sun 2–6 PM | daily post check, friend playtest, triage the bugs it finds | leaderboard and stats screens, share text, typing indicator, reveal animation, loading and error states, 375px pass | daily post job + mod menu fallback, leaderboard, streaks, stats | fill the bank to Dec 20; README |
 | **M4** Mon 3–5 PM | final upload (not published), demo post, video, Devpost | polish fixes from the playtest | fixes from the playtest | README screenshots, Devpost text draft |
 
 ### Kickoff lines (paste one into each worker terminal)
@@ -176,11 +176,11 @@ Spot the Fake #12 🕵️
 - **Puzzle bank:** `content/puzzles.json`, one entry per UTC date.
 - **Validator:** `npm run validate:puzzles`. It fails the build if any of these are true:
   - a field is missing, or `fakeId` doesn't match a message;
-  - a date is repeated, or there are gaps between Dec 5 and Dec 18;
+  - a date is repeated, or there are gaps between the dates in the bank. `npm run validate:puzzles -- --full` also requires every date from Dec 7 to Dec 20 (run it before submission);
   - the cast isn't 3–5 characters, or there aren't 10–14 messages;
   - a message's `from` isn't in the cast;
   - a hint or the explanation is empty.
-- **Coverage:** at least **14 puzzles (Dec 5–Dec 18)** before submission.
+- **Coverage:** at least **14 puzzles (Dec 7–Dec 20)** before submission. Judging runs Dec 9–16, so this leaves a little room after it.
 - **Daily post:** a scheduled job creates that day's puzzle post once a day at 00:00 UTC. Verify the scheduler API in the template or types first.
   - Fallback: a **moderator menu action**, "Post today's puzzle", that does the same by hand.
   - Either path must refuse to post the same date twice.
@@ -238,7 +238,7 @@ Move answer checking to the server (rule 3). Save play state in Redis, one score
 *Done when:* refreshing mid-round keeps progress, the answer isn't visible in the browser's network tab, and the validator passes.
 
 **M3: Sun Dec 6, 2–6 PM. Reddit-y and polish.**
-Daily post (scheduler plus mod menu fallback), leaderboard, streaks, stats, share text (or a share comment, if the API allows posting a comment as the user). Typing indicator and reveal animation. Loading and error states. Playtest with 2 friends. README. Fill the bank to Dec 18.
+Daily post (scheduler plus mod menu fallback), leaderboard, streaks, stats, share text (or a share comment, if the API allows posting a comment as the user). Typing indicator and reveal animation. Loading and error states. Playtest with 2 friends. README. Fill the bank to Dec 20.
 *Done when:* tomorrow's post would be created automatically, and two friends played without help.
 
 **M4: Mon Dec 7, 3–5 PM. Ship.**
@@ -273,6 +273,6 @@ Jonathan owns the jokes. Claude Code may draft puzzles, but Jonathan edits every
 - [ ] One scored play per day, progress survives refresh
 - [ ] Hints, reveal and explanation work for all four fake types
 - [ ] Daily post created automatically; mod menu fallback works; no double posts
-- [ ] Puzzle bank covers Dec 5–Dec 18 and the validator passes
+- [ ] Puzzle bank covers Dec 7–Dec 20 and `npm run validate:puzzles -- --full` passes
 - [ ] Leaderboard, streak and share text work
 - [ ] README done; app uploaded and **not published**; Devpost submitted with the app listing link

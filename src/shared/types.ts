@@ -56,7 +56,10 @@ export type Puzzle = {
  * The only puzzle fields the client may receive.
  * Build it field by field (and each message field by field). Never spread a Puzzle.
  */
-export type PublicPuzzle = Pick<Puzzle, 'date' | 'number' | 'title' | 'cast' | 'messages'>;
+export type PublicPuzzle = Pick<
+  Puzzle,
+  'date' | 'number' | 'title' | 'cast' | 'messages'
+>;
 
 /* ---------- Play state ---------- */
 

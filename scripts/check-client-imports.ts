@@ -7,9 +7,13 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const clientDir = join(root, 'src', 'client');
-const forbidden = [join(root, 'content') + sep, join(root, 'src', 'server') + sep];
+const forbidden = [
+  join(root, 'content') + sep,
+  join(root, 'src', 'server') + sep,
+];
 
-const IMPORT_RE = /(?:from\s+|import\s*\(\s*|import\s+|require\s*\(\s*)['"]([^'"]+)['"]/g;
+const IMPORT_RE =
+  /(?:from\s+|import\s*\(\s*|import\s+|require\s*\(\s*)['"]([^'"]+)['"]/g;
 
 const walk = (dir: string): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -31,8 +35,12 @@ for (const file of walk(clientDir)) {
 }
 
 if (problems.length > 0) {
-  console.error('src/client must not import content/ or src/server (the answer would ship to the client):');
+  console.error(
+    'src/client must not import content/ or src/server (the answer would ship to the client):'
+  );
   for (const p of problems) console.error(`  ${p}`);
   process.exit(1);
 }
-console.log('guard:client: src/client imports nothing from content/ or src/server');
+console.log(
+  'guard:client: src/client imports nothing from content/ or src/server'
+);

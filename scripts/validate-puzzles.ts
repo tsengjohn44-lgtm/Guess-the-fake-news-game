@@ -13,8 +13,12 @@ if (!Array.isArray(bank)) {
 
 const bad = bank.findIndex((p) => !isPuzzle(p));
 if (bad !== -1) {
-  console.error(`content/puzzles.json: puzzle at index ${bad} has a missing or wrong-typed field`);
+  console.error(
+    `content/puzzles.json: puzzle at index ${bad} has a missing or wrong-typed field`
+  );
   process.exit(1);
 }
 
-console.log(`validate:puzzles: ${bank.length} puzzle(s) have the right shape (placeholder checks only)`);
+console.log(
+  `validate:puzzles: ${bank.length} puzzle(s) have the right shape (placeholder checks only)`
+);

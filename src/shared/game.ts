@@ -13,7 +13,8 @@ export const pointsFor = (foundOnGuess: number | null): number => {
 };
 
 /** "YYYY-MM-DD" for the UTC day of `at`. Puzzle dates and Redis keys use this. */
-export const utcDate = (at: Date = new Date()): string => at.toISOString().slice(0, 10);
+export const utcDate = (at: Date = new Date()): string =>
+  at.toISOString().slice(0, 10);
 
 /**
  * Spoiler-free share text, or null while the round is still going.
@@ -44,7 +45,12 @@ export const buildShareText = (
 
 /* ---------- Shape guards (types only; content rules live in scripts/validate-puzzles.ts) ---------- */
 
-const FAKE_TYPES: readonly FakeType[] = ['contradiction', 'timeline', 'voice', 'knowledge'];
+const FAKE_TYPES: readonly FakeType[] = [
+  'contradiction',
+  'timeline',
+  'voice',
+  'knowledge',
+];
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);

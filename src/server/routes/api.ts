@@ -7,9 +7,11 @@ import type {
   ErrorCode,
   ErrorResponse,
   GuessResponse,
+  LeaderboardResponse,
   PlayState,
   Puzzle,
   PuzzleResponse,
+  StatsResponse,
 } from '../../shared/types';
 import { bank } from '../bank';
 import { findPuzzle, puzzleDateFor, toPublicPuzzle } from '../puzzles';
@@ -19,12 +21,15 @@ import {
   isOver,
   nextStreak,
   outcomeOf,
+  statsSummary,
   toPlayState,
   visibleStreak,
 } from '../play';
 import {
   claimGuess,
+  loadLeaderboard,
   loadPlay,
+  loadStatsCounts,
   loadStreak,
   markStarted,
   recordFinish,
@@ -205,6 +210,52 @@ api.post('/guess', async (c) => {
     return fail(c, 'server_error');
   } catch (error) {
     console.error('POST /api/guess failed:', error);
+    return fail(c, 'server_error');
+  }
+});
+
+const LEADERBOARD_SIZE = 10;
+
+/** Top 10 for this post's date (higher score, then faster), plus the viewer's own rank. */
+api.get('/leaderboard', async (c) => {
+  try {
+    const puzzle = puzzleForPost();
+    if (puzzle === undefined) return fail(c, 'no_puzzle');
+    const username = context.userId ? await currentUsername() : undefined;
+    const board = await loadLeaderboard(
+      puzzle.date,
+      LEADERBOARD_SIZE,
+      username
+    );
+    return c.json<LeaderboardResponse>({
+      type: 'leaderboard',
+      date: puzzle.date,
+      top: board.top,
+      me: board.me,
+      totalPlayers: board.totalPlayers,
+    });
+  } catch (error) {
+    console.error('GET /api/leaderboard failed:', error);
+    return fail(c, 'server_error');
+  }
+});
+
+/** How finished players did on this post's date. Gives nothing away about the answer. */
+api.get('/stats', async (c) => {
+  try {
+    const puzzle = puzzleForPost();
+    if (puzzle === undefined) return fail(c, 'no_puzzle');
+    const counts = await loadStatsCounts(puzzle.date);
+    const { totalPlayers, percents } = statsSummary(counts);
+    return c.json<StatsResponse>({
+      type: 'stats',
+      date: puzzle.date,
+      totalPlayers,
+      counts,
+      percents,
+    });
+  } catch (error) {
+    console.error('GET /api/stats failed:', error);
     return fail(c, 'server_error');
   }
 });

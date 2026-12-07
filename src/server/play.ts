@@ -243,3 +243,41 @@ export const decodeLbScore = (
   const points = Math.max(0, Math.ceil(score / LB_SCALE));
   return { points, solveMs: points * LB_SCALE - score };
 };
+
+/* ---------- Stats ---------- */
+
+const toCount = (raw: string | undefined): number => {
+  const n = Number(raw);
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+};
+
+/** Read the `stats:{date}` hash. Missing or broken fields count as 0. */
+export const parseStatsCounts = (
+  hash: Record<string, string>
+): Record<Outcome, number> => ({
+  guess1: toCount(hash.guess1),
+  guess2: toCount(hash.guess2),
+  guess3: toCount(hash.guess3),
+  missed: toCount(hash.missed),
+});
+
+/**
+ * Whole-number percents of finished players per outcome, rounded one by one
+ * (the api.md example 20/18/9/10 gives 35/32/16/18). All zeros with no players.
+ */
+export const statsSummary = (
+  counts: Record<Outcome, number>
+): { totalPlayers: number; percents: Record<Outcome, number> } => {
+  const total = counts.guess1 + counts.guess2 + counts.guess3 + counts.missed;
+  const pct = (n: number): number =>
+    total === 0 ? 0 : Math.round((n * 100) / total);
+  return {
+    totalPlayers: total,
+    percents: {
+      guess1: pct(counts.guess1),
+      guess2: pct(counts.guess2),
+      guess3: pct(counts.guess3),
+      missed: pct(counts.missed),
+    },
+  };
+};

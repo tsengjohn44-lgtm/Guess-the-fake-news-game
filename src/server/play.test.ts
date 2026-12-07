@@ -10,7 +10,9 @@ import {
   nextStreak,
   outcomeOf,
   parsePlayRecord,
+  parseStatsCounts,
   parseStreakRecord,
+  statsSummary,
   toPlayState,
   visibleStreak,
 } from './play';
@@ -242,5 +244,33 @@ describe('lbScore', () => {
     expect(decodeLbScore(fast3)).toEqual({ points: 3, solveMs: 12034 });
     expect(decodeLbScore(lbScore(3, 0))).toEqual({ points: 3, solveMs: 0 });
     expect(decodeLbScore(miss)).toEqual({ points: 0, solveMs: 500 });
+  });
+});
+
+describe('stats', () => {
+  it('matches the api.md example and handles zero players', () => {
+    expect(
+      statsSummary({ guess1: 20, guess2: 18, guess3: 9, missed: 10 })
+    ).toEqual({
+      totalPlayers: 57,
+      percents: { guess1: 35, guess2: 32, guess3: 16, missed: 18 },
+    });
+    expect(
+      statsSummary({ guess1: 0, guess2: 0, guess3: 0, missed: 0 })
+    ).toEqual({
+      totalPlayers: 0,
+      percents: { guess1: 0, guess2: 0, guess3: 0, missed: 0 },
+    });
+  });
+
+  it('reads a missing or broken hash as zeros', () => {
+    expect(
+      parseStatsCounts({ guess1: '4', missed: 'x', guess3: '-2' })
+    ).toEqual({
+      guess1: 4,
+      guess2: 0,
+      guess3: 0,
+      missed: 0,
+    });
   });
 });

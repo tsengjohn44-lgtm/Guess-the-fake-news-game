@@ -1,122 +1,18 @@
 // Route tests: real Hono routes and game logic, with Devvit's redis/context/reddit
 // replaced by an in-memory fake and the bank replaced by fixture puzzles.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Puzzle } from '../../shared/types';
 import { lbScore } from '../play';
+import { recordFinish } from '../storage';
+import { fake } from '../testing/fakeDevvit';
 import { api } from './api';
 
-type FakeContext = {
-  userId: string | undefined;
-  username: string | undefined;
-  postData: Record<string, unknown> | undefined;
-};
-
-const fake = vi.hoisted(() => {
-  const hashes = new Map<string, Map<string, string>>();
-  const zsets = new Map<string, Map<string, number>>();
-  // Every call yields once, so parallel requests interleave like real I/O.
-  const tick = (): Promise<void> => Promise.resolve();
-  const hashOf = (key: string): Map<string, string> => {
-    const existing = hashes.get(key);
-    if (existing) return existing;
-    const created = new Map<string, string>();
-    hashes.set(key, created);
-    return created;
-  };
-
-  const redis = {
-    async hGetAll(key: string): Promise<Record<string, string>> {
-      await tick();
-      return Object.fromEntries(hashes.get(key) ?? []);
-    },
-    async hSetNX(key: string, field: string, value: string): Promise<number> {
-      await tick();
-      const h = hashOf(key);
-      if (h.has(field)) return 0;
-      h.set(field, value);
-      return 1;
-    },
-    async hSet(key: string, values: Record<string, string>): Promise<number> {
-      await tick();
-      const h = hashOf(key);
-      let added = 0;
-      for (const [field, value] of Object.entries(values)) {
-        if (!h.has(field)) added++;
-        h.set(field, value);
-      }
-      return added;
-    },
-    async hIncrBy(key: string, field: string, by: number): Promise<number> {
-      await tick();
-      const h = hashOf(key);
-      const next = Number(h.get(field) ?? '0') + by;
-      h.set(field, String(next));
-      return next;
-    },
-    async zAdd(
-      key: string,
-      ...members: { member: string; score: number }[]
-    ): Promise<number> {
-      await tick();
-      const z = zsets.get(key) ?? new Map<string, number>();
-      zsets.set(key, z);
-      let added = 0;
-      for (const { member, score } of members) {
-        if (!z.has(member)) added++;
-        z.set(member, score);
-      }
-      return added;
-    },
-  };
-
-  const context: FakeContext = {
-    userId: undefined,
-    username: undefined,
-    postData: undefined,
-  };
-  const reddit = {
-    getCurrentUsername: async (): Promise<string | undefined> =>
-      context.username,
-  };
-
-  const day1: Puzzle = {
-    date: '2026-12-05',
-    number: 1,
-    title: 'Test Chat',
-    cast: [
-      { id: 'a', name: 'A', avatar: '🦊', bio: 'b', style: 's' },
-      { id: 'b', name: 'B', avatar: '🐢', bio: 'b', style: 's' },
-      { id: 'c', name: 'C', avatar: '🐙', bio: 'b', style: 's' },
-    ],
-    messages: [
-      { id: 'm1', from: 'a', time: '9:41 PM', text: 'one' },
-      { id: 'm2', from: 'b', time: '9:42 PM', text: 'two' },
-      { id: 'm3', from: 'c', time: '9:43 PM', text: 'three' },
-      { id: 'm4', from: 'a', time: '9:44 PM', text: 'four' },
-      {
-        id: 'm5',
-        from: 'c',
-        time: '9:45 PM',
-        text: 'C left the chat',
-        leftChat: true,
-      },
-    ],
-    fakeId: 'm4',
-    fakeType: 'knowledge',
-    hints: ['HINT_ONE', 'HINT_TWO'],
-    explanation: 'EXPLANATION',
-  };
-  const day2: Puzzle = { ...day1, date: '2026-12-06', number: 2 };
-
-  return { hashes, zsets, redis, context, reddit, bank: [day1, day2] };
+vi.mock('@devvit/web/server', async () => {
+  const { fake } = await import('../testing/fakeDevvit');
+  return { redis: fake.redis, context: fake.context, reddit: fake.reddit };
 });
-
-vi.mock('@devvit/web/server', () => ({
-  redis: fake.redis,
-  context: fake.context,
-  reddit: fake.reddit,
+vi.mock('../bank', async () => ({
+  bank: (await import('../testing/fakeDevvit')).fake.bank,
 }));
-vi.mock('../bank', () => ({ bank: fake.bank }));
 
 const SECRETS = [
   'fakeId',
@@ -145,10 +41,7 @@ const play = (date: string, userId = 't2_alice') =>
   fake.hashes.get(`play:${date}:${userId}`);
 
 beforeEach(() => {
-  fake.hashes.clear();
-  fake.zsets.clear();
-  fake.context.userId = undefined;
-  fake.context.username = undefined;
+  fake.reset();
   fake.context.postData = { date: '2026-12-05' };
   vi.useFakeTimers({ toFake: ['Date'] });
   at('2026-12-05T12:00:00Z');
@@ -405,5 +298,167 @@ describe('streak across days', () => {
 
     at('2026-12-08T09:00:00Z');
     expect((await (await getPuzzle()).json()).streak).toBe(0);
+  });
+});
+
+describe('GET /api/leaderboard', () => {
+  const finish = async (
+    userId: string,
+    username: string,
+    guesses: string[],
+    startIso: string,
+    endIso: string
+  ) => {
+    logIn(userId, username);
+    at(startIso);
+    await getPuzzle();
+    at(endIso);
+    for (const id of guesses) await guess(id);
+  };
+
+  it('ranks by score, then faster time, and includes the viewer', async () => {
+    await finish(
+      't2_alice',
+      'alice',
+      ['m4'],
+      '2026-12-05T12:00:00Z',
+      '2026-12-05T12:00:12Z'
+    );
+    await finish(
+      't2_bob',
+      'bob',
+      ['m4'],
+      '2026-12-05T12:00:00Z',
+      '2026-12-05T12:00:05Z'
+    );
+    await finish(
+      't2_carol',
+      'carol',
+      ['m1', 'm2', 'm3'],
+      '2026-12-05T12:00:00Z',
+      '2026-12-05T12:00:30Z'
+    );
+    await finish(
+      't2_dan',
+      'dan',
+      ['m1', 'm4'],
+      '2026-12-05T12:00:00Z',
+      '2026-12-05T12:00:01Z'
+    );
+
+    logIn('t2_alice', 'alice');
+    const res = await api.request('/leaderboard');
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({
+      type: 'leaderboard',
+      date: '2026-12-05',
+      top: [
+        { rank: 1, username: 'bob', score: 3, solveMs: 5000 },
+        { rank: 2, username: 'alice', score: 3, solveMs: 12000 },
+        { rank: 3, username: 'dan', score: 2, solveMs: 1000 },
+        { rank: 4, username: 'carol', score: 0, solveMs: 30000 },
+      ],
+      me: { rank: 2, username: 'alice', score: 3, solveMs: 12000 },
+      totalPlayers: 4,
+    });
+  });
+
+  it('gives me: null to logged-out viewers and to players who have not finished', async () => {
+    await finish(
+      't2_bob',
+      'bob',
+      ['m4'],
+      '2026-12-05T12:00:00Z',
+      '2026-12-05T12:00:05Z'
+    );
+    fake.context.userId = undefined;
+    fake.context.username = undefined;
+
+    let body = await (await api.request('/leaderboard')).json();
+    expect(body.me).toBeNull();
+    expect(body.totalPlayers).toBe(1);
+
+    logIn('t2_erin', 'erin');
+    await guess('m1');
+    body = await (await api.request('/leaderboard')).json();
+    expect(body.me).toBeNull();
+    expect(body.top).toHaveLength(1);
+  });
+
+  it('shows only the top 10, but still ranks the viewer below them', async () => {
+    for (let i = 1; i <= 12; i++) {
+      await recordFinish({
+        date: '2026-12-05',
+        username: `p${i}`,
+        points: 3,
+        solveMs: i * 1000,
+        outcome: 'guess1',
+      });
+    }
+    logIn('t2_p12', 'p12');
+    const body = await (await api.request('/leaderboard')).json();
+    expect(body.top).toHaveLength(10);
+    expect(body.top[0]).toEqual({
+      rank: 1,
+      username: 'p1',
+      score: 3,
+      solveMs: 1000,
+    });
+    expect(body.top[9].username).toBe('p10');
+    expect(body.me).toEqual({
+      rank: 12,
+      username: 'p12',
+      score: 3,
+      solveMs: 12000,
+    });
+    expect(body.totalPlayers).toBe(12);
+  });
+
+  it('returns no_puzzle (404) for a date with no puzzle', async () => {
+    fake.context.postData = { date: '2026-12-25' };
+    const res = await api.request('/leaderboard');
+    expect(res.status).toBe(404);
+    expect((await res.json()).code).toBe('no_puzzle');
+  });
+});
+
+describe('GET /api/stats', () => {
+  it('is all zeros before anyone finishes', async () => {
+    const res = await api.request('/stats');
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({
+      type: 'stats',
+      date: '2026-12-05',
+      totalPlayers: 0,
+      counts: { guess1: 0, guess2: 0, guess3: 0, missed: 0 },
+      percents: { guess1: 0, guess2: 0, guess3: 0, missed: 0 },
+    });
+  });
+
+  it('counts finished rounds by outcome, not rounds still going', async () => {
+    logIn('t2_a', 'a');
+    await guess('m4');
+    logIn('t2_b', 'b');
+    await guess('m4');
+    logIn('t2_c', 'c');
+    await guess('m1');
+    await guess('m2');
+    await guess('m3');
+    logIn('t2_d', 'd');
+    await guess('m1');
+
+    const body = await (await api.request('/stats')).json();
+    expect(body).toMatchObject({
+      totalPlayers: 3,
+      counts: { guess1: 2, guess2: 0, guess3: 0, missed: 1 },
+      percents: { guess1: 67, guess2: 0, guess3: 0, missed: 33 },
+    });
+  });
+
+  it('returns no_puzzle (404) for a date with no puzzle', async () => {
+    fake.context.postData = { date: '2026-12-25' };
+    const res = await api.request('/stats');
+    expect(res.status).toBe(404);
+    expect((await res.json()).code).toBe('no_puzzle');
   });
 });

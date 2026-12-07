@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { FULL_END, FULL_START, validateBank } from './validate-puzzles';
 
-type Msg = { id: string; from: string; time: string; text: string; leftChat?: boolean };
+type Msg = {
+  id: string;
+  from: string;
+  time: string;
+  text: string;
+  leftChat?: boolean;
+};
 
 // Senders repeat ann, bo, cy, ann, bo, ... so m2, m5 and m8 are Bo's.
 const messages = (): Msg[] =>
@@ -65,7 +71,9 @@ describe('validateBank: the bank', () => {
   });
 
   it('rejects numbers that do not go up with the date', () => {
-    const bank = run('2026-12-07', 2).reverse().map((p, i) => ({ ...p, number: i + 1 }));
+    const bank = run('2026-12-07', 2)
+      .reverse()
+      .map((p, i) => ({ ...p, number: i + 1 }));
     expect(errorsOf(bank)).toContain('numbers must go up with the date');
   });
 });
@@ -85,7 +93,9 @@ describe('validateBank: gaps and --full', () => {
 
   it('--full requires every date from FULL_START to FULL_END', () => {
     const report = validateBank(run(FULL_START, 3), { full: true });
-    expect(report.errors.join('\n')).toContain('--full: no puzzle for 2026-12-10');
+    expect(report.errors.join('\n')).toContain(
+      '--full: no puzzle for 2026-12-10'
+    );
     expect(report.missingForFull).toHaveLength(11);
   });
 
@@ -108,23 +118,34 @@ describe('validateBank: one puzzle', () => {
     errorsOf([change(puzzle('2026-12-07', 1))]);
 
   it('reports a missing field and an unknown field', () => {
-    expect(one(({ explanation: _e, ...rest }) => rest)).toContain('missing "explanation"');
-    expect(one((p) => ({ ...p, hint: 'typo' }))).toContain('unknown field "hint"');
+    expect(one(({ explanation: _e, ...rest }) => rest)).toContain(
+      'missing "explanation"'
+    );
+    expect(one((p) => ({ ...p, hint: 'typo' }))).toContain(
+      'unknown field "hint"'
+    );
   });
 
   it('reports a missing field inside a message', () => {
     expect(
-      one((p) => ({ ...p, messages: p.messages.map(({ time: _t, ...m }) => m) }))
+      one((p) => ({
+        ...p,
+        messages: p.messages.map(({ time: _t, ...m }) => m),
+      }))
     ).toContain('messages[0]: missing "time"');
   });
 
   it('rejects a fakeId that matches no message', () => {
-    expect(one((p) => ({ ...p, fakeId: 'm99' }))).toContain('fakeId "m99" doesn\'t match');
+    expect(one((p) => ({ ...p, fakeId: 'm99' }))).toContain(
+      'fakeId "m99" doesn\'t match'
+    );
   });
 
   it('rejects a date that is not real and a bad fakeType', () => {
     expect(one((p) => ({ ...p, date: '2026-02-30' }))).toContain('not a real');
-    expect(one((p) => ({ ...p, fakeType: 'lie' }))).toContain('"fakeType" must be');
+    expect(one((p) => ({ ...p, fakeType: 'lie' }))).toContain(
+      '"fakeType" must be'
+    );
   });
 
   it('needs 3 to 5 cast members', () => {
@@ -140,33 +161,47 @@ describe('validateBank: one puzzle', () => {
       { id: 'eve', name: 'Eve', avatar: '🦉', bio: 'b', style: 's' },
       { id: 'fay', name: 'Fay', avatar: '🐝', bio: 'b', style: 's' },
     ];
-    expect(one((p) => ({ ...p, cast: [...p.cast, ...more] }))).toContain('cast has 6 characters');
+    expect(one((p) => ({ ...p, cast: [...p.cast, ...more] }))).toContain(
+      'cast has 6 characters'
+    );
   });
 
   it('needs 10 to 14 messages', () => {
-    expect(one((p) => ({ ...p, messages: p.messages.slice(0, 9) }))).toContain('has 9 messages');
+    expect(one((p) => ({ ...p, messages: p.messages.slice(0, 9) }))).toContain(
+      'has 9 messages'
+    );
     const extra = Array.from({ length: 5 }, (_, i) => ({
       id: `x${i}`,
       from: 'ann',
       time: '9:59 PM',
       text: 'more',
     }));
-    expect(one((p) => ({ ...p, messages: [...p.messages, ...extra] }))).toContain('has 15 messages');
+    expect(
+      one((p) => ({ ...p, messages: [...p.messages, ...extra] }))
+    ).toContain('has 15 messages');
   });
 
   it("rejects a message whose sender isn't in the cast", () => {
     expect(
       one((p) => ({
         ...p,
-        messages: p.messages.map((m, i) => (i === 2 ? { ...m, from: 'zed' } : m)),
+        messages: p.messages.map((m, i) =>
+          i === 2 ? { ...m, from: 'zed' } : m
+        ),
       }))
     ).toContain('from "zed" is not in the cast');
   });
 
   it('rejects an empty hint or explanation, and two identical hints', () => {
-    expect(one((p) => ({ ...p, hints: ['  ', 'specific'] }))).toContain('hints[0] is empty');
-    expect(one((p) => ({ ...p, explanation: ' ' }))).toContain('explanation is empty');
-    expect(one((p) => ({ ...p, hints: ['same', 'same'] }))).toContain('the two hints are the same');
+    expect(one((p) => ({ ...p, hints: ['  ', 'specific'] }))).toContain(
+      'hints[0] is empty'
+    );
+    expect(one((p) => ({ ...p, explanation: ' ' }))).toContain(
+      'explanation is empty'
+    );
+    expect(one((p) => ({ ...p, hints: ['same', 'same'] }))).toContain(
+      'the two hints are the same'
+    );
   });
 
   it('rejects duplicate ids and an avatar that is not one emoji', () => {
@@ -188,7 +223,9 @@ describe('validateBank: one puzzle', () => {
     expect(
       one((p) => ({
         ...p,
-        messages: p.messages.map((m, i) => (i === 4 ? { ...m, time: '8:00 PM' } : m)),
+        messages: p.messages.map((m, i) =>
+          i === 4 ? { ...m, time: '8:00 PM' } : m
+        ),
       }))
     ).toContain('earlier than the message before it');
     expect(
@@ -208,14 +245,21 @@ describe('validateBank: leaving the chat', () => {
   const boLeaves = (fakeId: string, fakeType: string) => {
     const p = puzzle('2026-12-07', 1);
     const msgs = p.messages.map((m, i) =>
-      i === 3 ? { ...m, from: 'bo', text: 'Bo left the chat', leftChat: true } : m
+      i === 3
+        ? { ...m, from: 'bo', text: 'Bo left the chat', leftChat: true }
+        : m
     );
     return { ...p, messages: msgs, fakeId, fakeType };
   };
   /** Same, but m8 goes to Ann, so m5 is Bo's only message after leaving. */
   const boLeavesThenSendsOne = (fakeId: string, fakeType: string) => {
     const p = boLeaves(fakeId, fakeType);
-    return { ...p, messages: p.messages.map((m) => (m.id === 'm8' ? { ...m, from: 'ann' } : m)) };
+    return {
+      ...p,
+      messages: p.messages.map((m) =>
+        m.id === 'm8' ? { ...m, from: 'ann' } : m
+      ),
+    };
   };
 
   it('accepts a timeline fake sent after its sender left', () => {

@@ -92,7 +92,10 @@ const PUZZLE_FIELDS: Record<keyof Puzzle, FieldSpec> = {
   cast: required(Array.isArray, 'an array of characters'),
   messages: required(Array.isArray, 'an array of messages'),
   fakeId: required(isString, 'a message id (string)'),
-  fakeType: required(isFakeType, 'one of contradiction, timeline, voice, knowledge'),
+  fakeType: required(
+    isFakeType,
+    'one of contradiction, timeline, voice, knowledge'
+  ),
   hints: required(
     (v) => Array.isArray(v) && v.length === 2 && v.every(isString),
     'an array of exactly 2 strings'
@@ -148,7 +151,9 @@ const puzzleShapeErrors = (raw: unknown, at: string): string[] => {
   if (!isRecord(raw)) return out;
   if (Array.isArray(raw.cast)) {
     const cast: unknown[] = raw.cast;
-    cast.forEach((c, i) => out.push(...shapeErrors(c, CHARACTER_FIELDS, `${at} cast[${i}]`)));
+    cast.forEach((c, i) =>
+      out.push(...shapeErrors(c, CHARACTER_FIELDS, `${at} cast[${i}]`))
+    );
   }
   if (Array.isArray(raw.messages)) {
     const messages: unknown[] = raw.messages;
@@ -165,7 +170,8 @@ const puzzleContentErrors = (p: Puzzle, at: string): string[] => {
   const out: string[] = [];
   const fail = (msg: string) => out.push(`${at}: ${msg}`);
 
-  if (parseDate(p.date) === null) fail(`date "${p.date}" is not a real "YYYY-MM-DD" date`);
+  if (parseDate(p.date) === null)
+    fail(`date "${p.date}" is not a real "YYYY-MM-DD" date`);
   if (!Number.isInteger(p.number) || p.number < 1) {
     fail(`number must be a whole number, 1 or more (got ${p.number})`);
   }
@@ -184,14 +190,20 @@ const puzzleContentErrors = (p: Puzzle, at: string): string[] => {
   const avatars = new Set<string>();
   p.cast.forEach((c, i) => {
     const who = `cast[${i}] "${c.id}"`;
-    if (!ID_RE.test(c.id)) fail(`${who}: id must be lowercase letters, digits, - or _ (e.g. "maya")`);
+    if (!ID_RE.test(c.id))
+      fail(
+        `${who}: id must be lowercase letters, digits, - or _ (e.g. "maya")`
+      );
     if (castIds.has(c.id)) fail(`${who}: id is used by two characters`);
     castIds.add(c.id);
     if (isBlank(c.name)) fail(`${who}: name is empty`);
-    else if (names.has(c.name)) fail(`${who}: name "${c.name}" is used by two characters`);
+    else if (names.has(c.name))
+      fail(`${who}: name "${c.name}" is used by two characters`);
     names.add(c.name);
-    if (!isSingleEmoji(c.avatar)) fail(`${who}: avatar must be a single emoji (got "${c.avatar}")`);
-    else if (avatars.has(c.avatar)) fail(`${who}: avatar ${c.avatar} is used by two characters`);
+    if (!isSingleEmoji(c.avatar))
+      fail(`${who}: avatar must be a single emoji (got "${c.avatar}")`);
+    else if (avatars.has(c.avatar))
+      fail(`${who}: avatar ${c.avatar} is used by two characters`);
     avatars.add(c.avatar);
     if (isBlank(c.bio)) fail(`${who}: bio is empty`);
     if (isBlank(c.style)) fail(`${who}: style is empty`);
@@ -207,7 +219,8 @@ const puzzleContentErrors = (p: Puzzle, at: string): string[] => {
     if (isBlank(m.id)) fail(`messages[${i}]: id is empty`);
     else if (messageIds.has(m.id)) fail(`${where}: id is used by two messages`);
     messageIds.add(m.id);
-    if (!castIds.has(m.from)) fail(`${where}: from "${m.from}" is not in the cast`);
+    if (!castIds.has(m.from))
+      fail(`${where}: from "${m.from}" is not in the cast`);
     if (isBlank(m.text)) fail(`${where}: text is empty`);
 
     // Times are display only, but a clock that runs backwards looks like a timeline fake.
@@ -216,9 +229,13 @@ const puzzleContentErrors = (p: Puzzle, at: string): string[] => {
       fail(`${where}: time "${m.time}" must look like "9:41 PM"`);
     } else {
       if (lastMinutes !== null && minutes < lastMinutes) {
-        const overnight = !crossedMidnight && lastMinutes >= 18 * 60 && minutes < 6 * 60;
+        const overnight =
+          !crossedMidnight && lastMinutes >= 18 * 60 && minutes < 6 * 60;
         if (overnight) crossedMidnight = true;
-        else fail(`${where}: time ${m.time} is earlier than the message before it`);
+        else
+          fail(
+            `${where}: time ${m.time} is earlier than the message before it`
+          );
       }
       lastMinutes = minutes;
     }
@@ -226,7 +243,8 @@ const puzzleContentErrors = (p: Puzzle, at: string): string[] => {
     // After someone leaves, any message from them is provably fake, so it has to be THE fake.
     const leftLine = leftAt.get(m.from);
     if (m.leftChat === true) {
-      if (leftLine !== undefined) fail(`${where}: "${m.from}" leaves the chat twice`);
+      if (leftLine !== undefined)
+        fail(`${where}: "${m.from}" leaves the chat twice`);
       else leftAt.set(m.from, m.id);
     } else if (leftLine !== undefined) {
       if (m.id !== p.fakeId) {
@@ -243,9 +261,12 @@ const puzzleContentErrors = (p: Puzzle, at: string): string[] => {
 
   // The fake
   const fake = p.messages.find((m) => m.id === p.fakeId);
-  if (fake === undefined) fail(`fakeId "${p.fakeId}" doesn't match any message id`);
+  if (fake === undefined)
+    fail(`fakeId "${p.fakeId}" doesn't match any message id`);
   else if (fake.leftChat === true) {
-    fail(`fakeId "${p.fakeId}" is a "left the chat" line, which players can't accuse`);
+    fail(
+      `fakeId "${p.fakeId}" is a "left the chat" line, which players can't accuse`
+    );
   }
 
   // Hints and explanation
@@ -253,7 +274,9 @@ const puzzleContentErrors = (p: Puzzle, at: string): string[] => {
   if (isBlank(hint1)) fail('hints[0] is empty');
   if (isBlank(hint2)) fail('hints[1] is empty');
   if (!isBlank(hint1) && hint1.trim() === hint2.trim()) {
-    fail('the two hints are the same; hint 2 should be more specific than hint 1');
+    fail(
+      'the two hints are the same; hint 2 should be more specific than hint 1'
+    );
   }
   if (isBlank(p.explanation)) fail('explanation is empty');
 
@@ -295,7 +318,9 @@ export const validateBank = (bank: unknown, options: Options): Report => {
       return;
     }
     if (!isPuzzle(raw)) {
-      errors.push(`${at}: doesn't match the Puzzle type in src/shared/types.ts`);
+      errors.push(
+        `${at}: doesn't match the Puzzle type in src/shared/types.ts`
+      );
       return;
     }
     errors.push(...puzzleContentErrors(raw, at));
@@ -310,11 +335,14 @@ export const validateBank = (bank: unknown, options: Options): Report => {
     byNumber.set(p.number, [...(byNumber.get(p.number) ?? []), p]);
   }
   for (const [date, list] of byDate) {
-    if (list.length > 1) errors.push(`date ${date} is used by ${list.length} puzzles`);
+    if (list.length > 1)
+      errors.push(`date ${date} is used by ${list.length} puzzles`);
   }
   for (const [number, list] of byNumber) {
     if (list.length > 1) {
-      errors.push(`puzzle #${number} is used on ${list.map((p) => p.date).join(' and ')}`);
+      errors.push(
+        `puzzle #${number} is used on ${list.map((p) => p.date).join(' and ')}`
+      );
     }
   }
 
@@ -322,7 +350,9 @@ export const validateBank = (bank: unknown, options: Options): Report => {
   const dated = [...byDate.entries()]
     .map(([date, list]) => ({ date, ms: parseDate(date), puzzle: list[0] }))
     .flatMap((d) =>
-      d.ms === null || d.puzzle === undefined ? [] : [{ date: d.date, ms: d.ms, puzzle: d.puzzle }]
+      d.ms === null || d.puzzle === undefined
+        ? []
+        : [{ date: d.date, ms: d.ms, puzzle: d.puzzle }]
     )
     .sort((a, b) => a.ms - b.ms);
 
@@ -332,8 +362,13 @@ export const validateBank = (bank: unknown, options: Options): Report => {
     if (prev === undefined || cur === undefined) continue;
     const days = Math.round((cur.ms - prev.ms) / DAY_MS);
     if (days > 1) {
-      const missing = datesBetween(utcDate(new Date(prev.ms + DAY_MS)), utcDate(new Date(cur.ms - DAY_MS)));
-      errors.push(`gap: no puzzle for ${listDates(missing)} (between ${prev.date} and ${cur.date})`);
+      const missing = datesBetween(
+        utcDate(new Date(prev.ms + DAY_MS)),
+        utcDate(new Date(cur.ms - DAY_MS))
+      );
+      errors.push(
+        `gap: no puzzle for ${listDates(missing)} (between ${prev.date} and ${cur.date})`
+      );
     }
     if (cur.puzzle.number <= prev.puzzle.number) {
       errors.push(
@@ -347,7 +382,9 @@ export const validateBank = (bank: unknown, options: Options): Report => {
     }
   }
 
-  const missingForFull = datesBetween(FULL_START, FULL_END).filter((d) => !byDate.has(d));
+  const missingForFull = datesBetween(FULL_START, FULL_END).filter(
+    (d) => !byDate.has(d)
+  );
   if (options.full && missingForFull.length > 0) {
     errors.push(
       `--full: no puzzle for ${listDates(missingForFull)} (every date ${FULL_START} to ${FULL_END} needs one)`
@@ -360,7 +397,12 @@ export const validateBank = (bank: unknown, options: Options): Report => {
 /* ---------- CLI ---------- */
 
 const typeCounts = (puzzles: Puzzle[]): string => {
-  const counts: Record<FakeType, number> = { contradiction: 0, timeline: 0, voice: 0, knowledge: 0 };
+  const counts: Record<FakeType, number> = {
+    contradiction: 0,
+    timeline: 0,
+    voice: 0,
+    knowledge: 0,
+  };
   for (const p of puzzles) counts[p.fakeType] += 1;
   return Object.entries(counts)
     .map(([type, n]) => `${type} ${n}`)
@@ -379,9 +421,13 @@ const main = (args: string[]): number => {
 
   let bank: unknown;
   try {
-    bank = JSON.parse(readFileSync(new URL('../content/puzzles.json', import.meta.url), 'utf8'));
+    bank = JSON.parse(
+      readFileSync(new URL('../content/puzzles.json', import.meta.url), 'utf8')
+    );
   } catch (err) {
-    console.error(`content/puzzles.json: ${err instanceof Error ? err.message : String(err)}`);
+    console.error(
+      `content/puzzles.json: ${err instanceof Error ? err.message : String(err)}`
+    );
     return 1;
   }
 
@@ -389,15 +435,21 @@ const main = (args: string[]): number => {
   for (const w of report.warnings) console.warn(`warning: ${w}`);
 
   if (report.errors.length > 0) {
-    console.error(`validate:puzzles: ${report.errors.length} problem(s) in content/puzzles.json`);
+    console.error(
+      `validate:puzzles: ${report.errors.length} problem(s) in content/puzzles.json`
+    );
     for (const e of report.errors) console.error(`  - ${e}`);
     return 1;
   }
 
   const dates = report.puzzles.map((p) => p.date).sort();
-  const range = dates.length > 0 ? `, ${dates[0]} to ${dates[dates.length - 1]}, no gaps` : '';
+  const range =
+    dates.length > 0
+      ? `, ${dates[0]} to ${dates[dates.length - 1]}, no gaps`
+      : '';
   console.log(`validate:puzzles: ${report.puzzles.length} puzzle(s)${range}`);
-  if (report.puzzles.length > 0) console.log(`  fake types: ${typeCounts(report.puzzles)}`);
+  if (report.puzzles.length > 0)
+    console.log(`  fake types: ${typeCounts(report.puzzles)}`);
   const total = datesBetween(FULL_START, FULL_END).length;
   const covered = total - report.missingForFull.length;
   console.log(

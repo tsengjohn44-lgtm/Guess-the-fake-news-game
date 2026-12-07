@@ -1,1 +1,136 @@
 @import 'tailwindcss';
+
+/* Semantic colors. Light by default, dark when the device asks for it. */
+:root {
+  --app-bg: #ffffff;
+  --surface: #ffffff;
+  --chat-bg: #f2f4f5;
+  --bubble: #ffffff;
+  --bubble-border: #e2e6e9;
+  --ink: #101418;
+  --muted: #5f6b76;
+  --line: #e2e6e9;
+  --accent: #d93900;
+  --accent-ink: #ffffff;
+  --accent-soft: #fff0ea;
+  --fake: #d6204e;
+  --fake-soft: #ffe8ee;
+  --ok: #12804b;
+  --ok-soft: #e3f6ec;
+  --hint-bg: #fff7da;
+  --hint-ink: #5c4100;
+  --hint-line: #f0d77c;
+
+  /* One color per cast slot, in cast order. */
+  --cast-1: #c2410c;
+  --cast-2: #1d6fd6;
+  --cast-3: #8b3fd1;
+  --cast-4: #18794e;
+  --cast-5: #c0265e;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --app-bg: #0e1113;
+    --surface: #16191c;
+    --chat-bg: #0e1113;
+    --bubble: #22262b;
+    --bubble-border: #2c3136;
+    --ink: #eef1f3;
+    --muted: #97a1ab;
+    --line: #2a2f34;
+    --accent: #d93900;
+    --accent-ink: #ffffff;
+    --accent-soft: #3a1d12;
+    --fake: #ff4d7d;
+    --fake-soft: #3d1424;
+    --ok: #3fbf7f;
+    --ok-soft: #10301f;
+    --hint-bg: #2e2508;
+    --hint-ink: #f5d77a;
+    --hint-line: #5c4a10;
+
+    --cast-1: #ff8a4c;
+    --cast-2: #5ea8ff;
+    --cast-3: #c08cff;
+    --cast-4: #4cc38a;
+    --cast-5: #ff6b9a;
+
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-app: var(--app-bg);
+  --color-surface: var(--surface);
+  --color-chat: var(--chat-bg);
+  --color-bubble: var(--bubble);
+  --color-bubble-line: var(--bubble-border);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-fake: var(--fake);
+  --color-fake-soft: var(--fake-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-hint: var(--hint-bg);
+  --color-hint-ink: var(--hint-ink);
+  --color-hint-line: var(--hint-line);
+
+  --animate-pop: pop 460ms cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+  --animate-rise: rise 240ms ease-out both;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.92);
+  }
+  55% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+html,
+body {
+  background: var(--app-bg);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

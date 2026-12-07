@@ -1,66 +1,79 @@
 import './index.css';
 
-import { navigateTo } from '@devvit/web/client';
-import { context, requestExpandedMode } from '@devvit/web/client';
+import { requestExpandedMode } from '@devvit/web/client';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { GAME_NAME, MAX_GUESSES } from '../shared/game';
 
-export const Splash = () => {
-  return (
-    <div className="flex relative flex-col justify-center items-center min-h-screen gap-4 bg-white dark:bg-gray-900">
-      <img
-        className="object-contain w-1/2 max-w-[250px] mx-auto"
-        src="/snoo.png"
-        alt="Snoo"
-      />
-      <div className="flex flex-col items-center gap-2">
-        <h1 className="text-2xl font-bold text-center text-gray-900 dark:text-white">
-          Hey {context.username ?? 'user'} 👋
-        </h1>
-        <p className="text-base text-center text-gray-600 dark:text-gray-300">
-          Edit{' '}
-          <span className="bg-[#e5ebee] dark:bg-gray-700 px-1 py-0.5 rounded">
-            src/client/splash.tsx
-          </span>{' '}
-          to get started.
-        </p>
-      </div>
-      <div className="flex items-center justify-center mt-5">
-        <button
-          className="flex items-center justify-center bg-[#d93900] dark:bg-orange-600 text-white w-auto h-10 rounded-full cursor-pointer transition-colors px-4 hover:bg-[#c23300] dark:hover:bg-orange-700"
-          onClick={(e) => requestExpandedMode(e.nativeEvent, 'game')}
-        >
-          Tap to Start
-        </button>
-      </div>
-      <footer className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3 text-[0.8em] text-gray-600 dark:text-gray-400">
-        <button
-          className="cursor-pointer hover:text-gray-900 dark:hover:text-white transition-colors"
-          onClick={() => navigateTo('https://developers.reddit.com/docs')}
-        >
-          Docs
-        </button>
-        <span className="text-gray-300 dark:text-gray-600">|</span>
-        <button
-          className="cursor-pointer hover:text-gray-900 dark:hover:text-white transition-colors"
-          onClick={() => navigateTo('https://www.reddit.com/r/Devvit')}
-        >
-          r/Devvit
-        </button>
-        <span className="text-gray-300 dark:text-gray-600">|</span>
-        <button
-          className="cursor-pointer hover:text-gray-900 dark:hover:text-white transition-colors"
-          onClick={() => navigateTo('https://discord.com/invite/R7yu2wh9Qz')}
-        >
-          Discord
-        </button>
-      </footer>
+// Feed (inline) view. Keep it light, and never call GET /api/puzzle here (api.md rule 5:
+// the solve timer starts on that call).
+
+const TEASER = [
+  { avatar: '🦊', color: 'var(--cast-1)', text: 'who ate my leftovers??' },
+  { avatar: '🐢', color: 'var(--cast-2)', text: 'wasnt me i was at the gym' },
+  { avatar: '🐙', color: 'var(--cast-3)', text: 'you were on the couch 😂' },
+];
+
+export const Splash = () => (
+  <div className="flex h-full flex-col items-center justify-center gap-4 bg-app px-6 text-center">
+    <ol
+      aria-hidden="true"
+      className="w-full max-w-[270px] space-y-1.5 text-left [@media(max-height:400px)]:hidden"
+    >
+      {TEASER.map((line, i) => (
+        <li key={i} className="flex items-center gap-2">
+          <span
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-base"
+            style={{
+              backgroundColor: `color-mix(in srgb, ${line.color} 16%, transparent)`,
+            }}
+          >
+            {line.avatar}
+          </span>
+          <span
+            className={`relative rounded-2xl rounded-tl-md border px-3 py-1.5 text-sm ${
+              i === 1
+                ? 'border-accent bg-accent-soft ring-2 ring-accent'
+                : 'border-bubble-line bg-chat'
+            }`}
+          >
+            {line.text}
+            {i === 1 && (
+              <span className="absolute -right-3 -top-2.5 rotate-6 rounded-md bg-accent px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-accent-ink">
+                Fake?
+              </span>
+            )}
+          </span>
+        </li>
+      ))}
+    </ol>
+
+    <div>
+      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
+        Daily puzzle
+      </p>
+      <h1 className="mt-0.5 text-2xl font-extrabold">🕵️ {GAME_NAME}</h1>
+      <p className="mx-auto mt-1 max-w-xs text-sm text-muted">
+        One message in this group chat is fake. Find it in {MAX_GUESSES}{' '}
+        guesses.
+      </p>
     </div>
-  );
-};
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <Splash />
-  </StrictMode>
+    <button
+      type="button"
+      className="h-11 cursor-pointer rounded-full bg-accent px-7 text-[15px] font-bold text-accent-ink active:opacity-80"
+      onClick={(e) => requestExpandedMode(e.nativeEvent, 'game')}
+    >
+      Play today&rsquo;s chat
+    </button>
+  </div>
 );
+
+const root = document.getElementById('root');
+if (root !== null) {
+  createRoot(root).render(
+    <StrictMode>
+      <Splash />
+    </StrictMode>
+  );
+}

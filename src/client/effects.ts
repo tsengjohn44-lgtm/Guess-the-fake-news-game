@@ -18,6 +18,19 @@ export const promptLogin = (): void => {
   }
 };
 
+/** True when the device asks for less motion. Skips the chat playback and celebrations. */
+export const prefersReducedMotion = (): boolean => {
+  try {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch {
+    return false;
+  }
+};
+
+/** True when the browser knows it has no connection. */
+export const isOffline = (): boolean =>
+  typeof navigator !== 'undefined' && navigator.onLine === false;
+
 /** Copies text. Uses the async clipboard API, then an execCommand fallback for webviews. */
 export const copyText = async (text: string): Promise<boolean> => {
   try {

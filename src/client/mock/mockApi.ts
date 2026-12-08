@@ -7,17 +7,24 @@
 //   ?mock=loggedout  username null, guessing returns 401 not_logged_in
 //   ?mock=nopuzzle   GET /api/puzzle returns no_puzzle
 //   ?mock=error      the first GET /api/puzzle fails with 500 (then works, to test retry)
+//   ?mock=lberror    the first GET /api/leaderboard and /api/stats fail with 500
+//   ?mock=solo       nobody else has played today (empty leaderboard)
 //   ?mock=slow       2.5 s latency, to see the loading state
+//   ?mock=stall      12 s latency, to see the "still loading" hint
 import { MAX_GUESSES, pointsFor, utcDate } from '../../shared/game';
 import type {
   ErrorCode,
   ErrorResponse,
   GuessResponse,
+  LeaderboardEntry,
+  LeaderboardResponse,
+  Outcome,
   PlayState,
   PlayStatus,
   PublicPuzzle,
   Puzzle,
   PuzzleResponse,
+  StatsResponse,
 } from '../../shared/types';
 import type { RawResponse, Transport } from '../api';
 
@@ -122,8 +129,44 @@ export type MockOptions = {
   loggedIn: boolean;
   /** Fail the first GET /api/puzzle with a 500. */
   failFirstLoad: boolean;
+  /** Fail the first GET /api/leaderboard and the first GET /api/stats with a 500. */
+  failFirstBoards: boolean;
+  /** Other players who finished today, for the leaderboard and stats. */
+  others: readonly SamplePlayer[];
   now: () => number;
 };
+
+export type SamplePlayer = { username: string; score: number; solveMs: number };
+
+export const MOCK_USERNAME = 'some_redditor';
+
+export const SAMPLE_PLAYERS: readonly SamplePlayer[] = [
+  { username: 'quick_eyes', score: 3, solveMs: 12_034 },
+  { username: 'groupchat_detective', score: 3, solveMs: 19_870 },
+  { username: 'not_a_bot_honest', score: 3, solveMs: 31_402 },
+  { username: 'sherlock_homeslice', score: 3, solveMs: 44_918 },
+  { username: 'typo_hunter', score: 2, solveMs: 27_551 },
+  { username: 'lurker_9000', score: 2, solveMs: 52_003 },
+  { username: 'ActuallyItsAJackdaw', score: 2, solveMs: 63_120 },
+  { username: 'screenshot_receipts', score: 2, solveMs: 88_764 },
+  { username: 'certified_overthinker', score: 1, solveMs: 71_245 },
+  { username: 'mobile_formatting_sorry', score: 1, solveMs: 95_310 },
+  { username: 'read_receipts_on', score: 1, solveMs: 140_882 },
+  { username: 'trust_issues_42', score: 0, solveMs: 58_007 },
+  { username: 'gullible_gary', score: 0, solveMs: 102_440 },
+  { username: 'it_was_dev_all_along', score: 0, solveMs: 121_996 },
+];
+
+const OUTCOME_BY_SCORE: Record<number, Outcome> = {
+  3: 'guess1',
+  2: 'guess2',
+  1: 'guess3',
+  0: 'missed',
+};
+
+/** 3/2/1/0 points ↔ found on guess 1/2/3 / missed. */
+const outcomeForScore = (score: number): Outcome =>
+  OUTCOME_BY_SCORE[score] ?? 'missed';
 
 type Saved = { guesses: string[]; startedAt: number; solveMs: number | null };
 
@@ -196,6 +239,7 @@ const toPlay = (p: Puzzle, saved: Saved): PlayState => {
 
 export const createMockServer = (opts: MockOptions) => {
   let failedOnce = false;
+  const failedBoards = { leaderboard: false, stats: false };
 
   const load = (date: string): Saved | null => {
     const raw = opts.store.get(playKey(date));
@@ -242,7 +286,7 @@ export const createMockServer = (opts: MockOptions) => {
       type: 'puzzle',
       puzzle: toPublic(p),
       play: toPlay(p, saved),
-      username: opts.loggedIn ? 'some_redditor' : null,
+      username: opts.loggedIn ? MOCK_USERNAME : null,
       streak: opts.loggedIn ? streak() : 0,
     };
     return { status: 200, body };
@@ -341,10 +385,106 @@ export const createMockServer = (opts: MockOptions) => {
     return { status: 200, body };
   };
 
+  /** Everyone who finished, best first: higher score, then faster time. */
+  const ranked = (p: Puzzle) => {
+    const rows = opts.others.map((o) => ({ ...o, isMe: false }));
+    const saved = opts.loggedIn ? load(p.date) : null;
+    if (saved !== null) {
+      const play = toPlay(p, saved);
+      if (play.score !== null && play.solveMs !== null) {
+        rows.push({
+          username: MOCK_USERNAME,
+          score: play.score,
+          solveMs: play.solveMs,
+          isMe: true,
+        });
+      }
+    }
+    rows.sort((a, b) => b.score - a.score || a.solveMs - b.solveMs);
+    return rows.map((r, i) => ({ ...r, rank: i + 1 }));
+  };
+
+  const entry = (r: ReturnType<typeof ranked>[number]): LeaderboardEntry => ({
+    rank: r.rank,
+    username: r.username,
+    score: r.score,
+    solveMs: r.solveMs,
+  });
+
+  const leaderboard = (): RawResponse => {
+    if (opts.failFirstBoards && !failedBoards.leaderboard) {
+      failedBoards.leaderboard = true;
+      return {
+        status: 500,
+        body: errorBody('server_error', 'Mock: leaderboard tripped.'),
+      };
+    }
+    const p = opts.puzzle;
+    if (p === null) {
+      return {
+        status: 404,
+        body: errorBody('no_puzzle', 'No puzzle for this date.'),
+      };
+    }
+    const rows = ranked(p);
+    const me = rows.find((r) => r.isMe);
+    const body: LeaderboardResponse = {
+      type: 'leaderboard',
+      date: p.date,
+      top: rows.slice(0, 10).map(entry),
+      me: me === undefined ? null : entry(me),
+      totalPlayers: rows.length,
+    };
+    return { status: 200, body };
+  };
+
+  const stats = (): RawResponse => {
+    if (opts.failFirstBoards && !failedBoards.stats) {
+      failedBoards.stats = true;
+      return {
+        status: 500,
+        body: errorBody('server_error', 'Mock: stats tripped.'),
+      };
+    }
+    const p = opts.puzzle;
+    if (p === null) {
+      return {
+        status: 404,
+        body: errorBody('no_puzzle', 'No puzzle for this date.'),
+      };
+    }
+    const rows = ranked(p);
+    const counts: Record<Outcome, number> = {
+      guess1: 0,
+      guess2: 0,
+      guess3: 0,
+      missed: 0,
+    };
+    for (const r of rows) counts[outcomeForScore(r.score)] += 1;
+    const total = rows.length;
+    const pct = (n: number) =>
+      total === 0 ? 0 : Math.round((n * 100) / total);
+    const body: StatsResponse = {
+      type: 'stats',
+      date: p.date,
+      totalPlayers: total,
+      counts,
+      percents: {
+        guess1: pct(counts.guess1),
+        guess2: pct(counts.guess2),
+        guess3: pct(counts.guess3),
+        missed: pct(counts.missed),
+      },
+    };
+    return { status: 200, body };
+  };
+
   const handle = (path: string, init: RequestInit): RawResponse => {
     const method = (init.method ?? 'GET').toUpperCase();
     if (method === 'GET' && path === '/api/puzzle') return getPuzzle();
     if (method === 'POST' && path === '/api/guess') return guess(init.body);
+    if (method === 'GET' && path === '/api/leaderboard') return leaderboard();
+    if (method === 'GET' && path === '/api/stats') return stats();
     return {
       status: 404,
       body: errorBody('bad_request', `Mock has no route ${method} ${path}.`),
@@ -402,13 +542,16 @@ const getServer = () => {
     puzzle: s === 'nopuzzle' ? null : mockPuzzle(date),
     loggedIn: s !== 'loggedout',
     failFirstLoad: s === 'error',
+    failFirstBoards: s === 'lberror',
+    others: s === 'solo' ? [] : SAMPLE_PLAYERS,
     now: () => Date.now(),
   });
   return server;
 };
 
 export const mockTransport: Transport = async (path, init) => {
-  const delay = scenario() === 'slow' ? 2500 : 300;
+  const s = scenario();
+  const delay = s === 'stall' ? 12_000 : s === 'slow' ? 2500 : 300;
   await new Promise((resolve) => setTimeout(resolve, delay));
   const raw = getServer().handle(path, init);
   // Round-trip through JSON, like a real response.

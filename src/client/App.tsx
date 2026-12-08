@@ -1,15 +1,15 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { GAME_NAME } from '../shared/game';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { PlayState, PublicPuzzle, PuzzleResponse } from '../shared/types';
 import { getPuzzle, sendGuess, type ApiResult } from './api';
-import { CastBar } from './CastBar';
-import { ChatView } from './ChatView';
-import { promptLogin } from './effects';
-import { GuessBar } from './GuessBar';
+import { isOffline, promptLogin } from './effects';
 import { castColors, isRoundOver, type Notice } from './helpers';
-import { HintBanner } from './HintBanner';
+import { PlayScreen } from './PlayScreen';
 import { ResultScreen } from './ResultScreen';
-import { LoadingScreen, MessageScreen } from './StatusScreens';
+import {
+  LoadingScreen,
+  MessageScreen,
+  NextChatCountdown,
+} from './StatusScreens';
 
 type Game = {
   puzzle: PublicPuzzle;
@@ -21,7 +21,7 @@ type Game = {
 /** loading → ready (playing or result), or one of the two dead ends. */
 type Screen =
   | { kind: 'loading' }
-  | { kind: 'error'; message: string }
+  | { kind: 'error'; message: string; offline: boolean }
   | { kind: 'no_puzzle'; message: string }
   | { kind: 'ready'; game: Game };
 
@@ -41,11 +41,21 @@ export const App = () => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
+  // True right after a guess ended the round, so the reveal plays once.
+  const [celebrate, setCelebrate] = useState(false);
+  // Bumped on every retry, so the loading screen's "still loading" timer starts over.
+  const [attempt, setAttempt] = useState(0);
+  // Only the latest puzzle request may update the screen (a retry can overtake a slow one).
+  const loadId = useRef(0);
 
   // Saved progress comes back with the puzzle, so a refresh lands where the player left off.
   const applyPuzzle = useCallback((res: ApiResult<PuzzleResponse>) => {
     if (!res.ok) {
-      setScreen({ kind: 'error', message: res.error.message });
+      setScreen({
+        kind: 'error',
+        message: res.error.message,
+        offline: isOffline(),
+      });
       return;
     }
     const data = res.data;
@@ -64,23 +74,38 @@ export const App = () => {
     });
     setSelectedId(null);
     setNotice(null);
+    setCelebrate(false);
     setView(isRoundOver(data.play.status) ? 'result' : 'chat');
   }, []);
 
-  useEffect(() => {
-    let live = true;
+  const fetchPuzzle = useCallback(() => {
+    const id = ++loadId.current;
     void getPuzzle().then((res) => {
-      if (live) applyPuzzle(res);
+      if (id === loadId.current) applyPuzzle(res);
     });
-    return () => {
-      live = false;
-    };
   }, [applyPuzzle]);
+
+  useEffect(() => {
+    fetchPuzzle();
+    return () => {
+      // Drop the reply if the app unmounts (or StrictMode remounts) first.
+      loadId.current += 1;
+    };
+  }, [fetchPuzzle]);
 
   const reload = useCallback(() => {
     setScreen({ kind: 'loading' });
-    void getPuzzle().then(applyPuzzle);
-  }, [applyPuzzle]);
+    setAttempt((n) => n + 1);
+    fetchPuzzle();
+  }, [fetchPuzzle]);
+
+  // Offline when it failed: try again by itself once the connection is back.
+  const waitingForNetwork = screen.kind === 'error' && screen.offline;
+  useEffect(() => {
+    if (!waitingForNetwork) return;
+    window.addEventListener('online', reload);
+    return () => window.removeEventListener('online', reload);
+  }, [waitingForNetwork, reload]);
 
   useEffect(() => {
     if (selectedId === null) return;
@@ -110,7 +135,7 @@ export const App = () => {
       const { code, message } = res.error;
       if (code === 'round_over') {
         // Finished in another tab. Pull the saved result.
-        void getPuzzle().then(applyPuzzle);
+        fetchPuzzle();
         return;
       }
       if (code === 'already_guessed' || code === 'invalid_message') {
@@ -133,14 +158,22 @@ export const App = () => {
         : prev
     );
     setSelectedId(null);
-    if (!isRoundOver(play.status))
-      setNotice(wrongGuessNotice(play.guessesLeft));
+    if (isRoundOver(play.status)) setCelebrate(true);
+    else setNotice(wrongGuessNotice(play.guessesLeft));
   };
 
-  if (screen.kind === 'loading') return <LoadingScreen />;
+  if (screen.kind === 'loading')
+    return <LoadingScreen key={attempt} onRetry={reload} />;
 
   if (screen.kind === 'error') {
-    return (
+    return screen.offline ? (
+      <MessageScreen
+        emoji="📡"
+        title="You're offline"
+        body="Reconnect and the chat loads by itself, or try again now."
+        action={{ label: 'Try again', onClick: reload }}
+      />
+    ) : (
       <MessageScreen
         emoji="📵"
         title="Couldn't load today's chat"
@@ -155,15 +188,16 @@ export const App = () => {
       <MessageScreen
         emoji="🗓️"
         title={screen.message || 'New puzzle tomorrow!'}
-        body="Today's chat isn't ready yet. Check back after 00:00 UTC."
-      />
+        body="Today's chat isn't ready yet. A new one drops every day at 00:00 UTC."
+      >
+        <NextChatCountdown />
+      </MessageScreen>
     );
   }
 
   const { puzzle, play, username, streak } = screen.game;
-  const over = isRoundOver(play.status);
 
-  if (over && view === 'result') {
+  if (isRoundOver(play.status) && view === 'result') {
     return (
       <ResultScreen
         puzzle={puzzle}
@@ -175,55 +209,24 @@ export const App = () => {
     );
   }
 
-  const selected =
-    selectedId === null
-      ? undefined
-      : puzzle.messages.find((m) => m.id === selectedId);
-  const selectedName =
-    selected === undefined
-      ? null
-      : (puzzle.cast.find((c) => c.id === selected.from)?.name ??
-        selected.from);
-
   return (
-    <div className="flex h-full flex-col bg-app">
-      <header className="border-b border-line bg-surface pt-2.5">
-        <div className="flex items-center justify-between gap-3 px-4">
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent">
-            🕵️ {GAME_NAME}
-          </p>
-          <span className="text-xs font-semibold text-muted">
-            #{puzzle.number}
-          </span>
-        </div>
-        <h1 className="truncate px-4 pb-2 text-lg font-extrabold leading-tight">
-          {puzzle.title}
-        </h1>
-        <CastBar cast={puzzle.cast} colors={colors} />
-      </header>
-
-      <ChatView
-        puzzle={puzzle}
-        play={play}
-        selectedId={selectedId}
-        colors={colors}
-        interactive={!over && !pending}
-        onSelect={onSelect}
-      />
-
-      {!over && <HintBanner hints={play.hints} />}
-
-      <GuessBar
-        play={play}
-        loggedIn={username !== null}
-        selectedName={selectedName}
-        pending={pending}
-        notice={notice}
-        onCancel={() => setSelectedId(null)}
-        onConfirm={() => void onConfirm()}
-        onLogin={promptLogin}
-        onShowResult={() => setView('result')}
-      />
-    </div>
+    <PlayScreen
+      puzzle={puzzle}
+      play={play}
+      loggedIn={username !== null}
+      colors={colors}
+      selectedId={selectedId}
+      pending={pending}
+      notice={notice}
+      celebrate={celebrate}
+      onSelect={onSelect}
+      onCancel={() => setSelectedId(null)}
+      onConfirm={() => void onConfirm()}
+      onLogin={promptLogin}
+      onShowResult={() => {
+        setCelebrate(false);
+        setView('result');
+      }}
+    />
   );
 };

@@ -3,18 +3,32 @@ import { buildShareText } from '../shared/game';
 import type { PlayState } from '../shared/types';
 import {
   isGuessResponse,
+  isLeaderboardResponse,
   isPuzzleResponse,
+  isStatsResponse,
   toResult,
   type RawResponse,
 } from './api';
 import {
   bubbleState,
   castColors,
+  dayLabel,
+  formatCountdown,
   formatSolveTime,
   guessMarks,
   isRoundOver,
+  msUntilNextUtcMidnight,
+  outcomeOf,
+  toLoadable,
+  typingDelay,
 } from './helpers';
-import { createMockServer, memoryStore, mockPuzzle } from './mock/mockApi';
+import {
+  createMockServer,
+  memoryStore,
+  mockPuzzle,
+  SAMPLE_PLAYERS,
+  type MockOptions,
+} from './mock/mockApi';
 
 const play = (over: Partial<PlayState> = {}): PlayState => ({
   status: 'new',
@@ -81,6 +95,60 @@ describe('helpers', () => {
   });
 });
 
+describe('M3 helpers', () => {
+  it('maps a finished round to its stats bucket', () => {
+    expect(outcomeOf(play())).toBeNull();
+    expect(outcomeOf(play({ status: 'playing', guesses: ['m1'] }))).toBeNull();
+    expect(outcomeOf(play({ status: 'found', guesses: ['m7'] }))).toBe(
+      'guess1'
+    );
+    expect(outcomeOf(play({ status: 'found', guesses: ['m1', 'm7'] }))).toBe(
+      'guess2'
+    );
+    expect(
+      outcomeOf(play({ status: 'found', guesses: ['m1', 'm2', 'm7'] }))
+    ).toBe('guess3');
+    expect(
+      outcomeOf(play({ status: 'missed', guesses: ['m1', 'm2', 'm3'] }))
+    ).toBe('missed');
+  });
+
+  it('counts down to the next 00:00 UTC', () => {
+    const now = new Date(Date.UTC(2026, 11, 7, 20, 48, 0));
+    expect(msUntilNextUtcMidnight(now)).toBe((3 * 60 + 12) * 60_000);
+    // Month and year roll over.
+    const nye = new Date(Date.UTC(2026, 11, 31, 23, 59, 0));
+    expect(msUntilNextUtcMidnight(nye)).toBe(60_000);
+    expect(formatCountdown(11_520_000)).toBe('3h 12m');
+    expect(formatCountdown(600_000)).toBe('10m');
+    expect(formatCountdown(59_000)).toBe('less than a minute');
+  });
+
+  it('keeps typing short and bounded', () => {
+    expect(typingDelay('k')).toBe(260);
+    expect(typingDelay('x'.repeat(500))).toBe(520);
+    expect(typingDelay('x'.repeat(40))).toBeGreaterThan(typingDelay('x'));
+  });
+
+  it('labels the puzzle day', () => {
+    expect(dayLabel('2026-12-07', '2026-12-07')).toBe('today');
+    expect(dayLabel('2026-12-05', '2026-12-07')).toBe('Dec 5');
+  });
+
+  it('turns API results into loadable state', () => {
+    expect(toLoadable({ ok: true, data: 1 })).toEqual({
+      status: 'ready',
+      data: 1,
+    });
+    expect(
+      toLoadable({
+        ok: false,
+        error: { type: 'error', code: 'server_error', message: 'nope' },
+      })
+    ).toEqual({ status: 'error', message: 'nope' });
+  });
+});
+
 describe('api.toResult', () => {
   const ok = (body: unknown): RawResponse => ({ status: 200, body });
 
@@ -117,6 +185,35 @@ describe('api.toResult', () => {
     expect(res.ok).toBe(false);
   });
 
+  it('checks the leaderboard and stats shapes from api.md', () => {
+    const board = {
+      type: 'leaderboard',
+      date: '2026-12-05',
+      top: [
+        { rank: 1, username: 'quick_eyes', score: 3, solveMs: 12034 },
+        { rank: 2, username: 'some_redditor', score: 2, solveMs: 48210 },
+      ],
+      me: { rank: 2, username: 'some_redditor', score: 2, solveMs: 48210 },
+      totalPlayers: 57,
+    };
+    expect(isLeaderboardResponse(board)).toBe(true);
+    expect(isLeaderboardResponse({ ...board, me: null })).toBe(true);
+    expect(isLeaderboardResponse({ ...board, top: [{ rank: 1 }] })).toBe(false);
+
+    const stats = {
+      type: 'stats',
+      date: '2026-12-05',
+      totalPlayers: 57,
+      counts: { guess1: 20, guess2: 18, guess3: 9, missed: 10 },
+      percents: { guess1: 35, guess2: 32, guess3: 16, missed: 18 },
+    };
+    expect(isStatsResponse(stats)).toBe(true);
+    expect(
+      isStatsResponse({ ...stats, percents: { guess1: 35, guess2: 32 } })
+    ).toBe(false);
+    expect(isStatsResponse(board)).toBe(false);
+  });
+
   it('accepts no_puzzle', () => {
     const res = toResult(
       ok({ type: 'no_puzzle', message: 'New puzzle tomorrow!' }),
@@ -128,14 +225,17 @@ describe('api.toResult', () => {
 
 describe('mock server (api.md shapes and rules)', () => {
   const DATE = '2026-12-07';
-  const setup = (loggedIn = true) => {
+  const setup = (loggedIn = true, opts: Partial<MockOptions> = {}) => {
     let now = 1_000_000;
     const server = createMockServer({
       store: memoryStore(),
       puzzle: mockPuzzle(DATE),
       loggedIn,
       failFirstLoad: false,
+      failFirstBoards: false,
+      others: SAMPLE_PLAYERS,
       now: () => now,
+      ...opts,
     });
     const get = () => server.handle('/api/puzzle', { method: 'GET' });
     const guess = (messageId: string) =>
@@ -146,7 +246,9 @@ describe('mock server (api.md shapes and rules)', () => {
     const tick = (ms: number) => {
       now += ms;
     };
-    return { get, guess, tick };
+    const board = () => server.handle('/api/leaderboard', { method: 'GET' });
+    const stats = () => server.handle('/api/stats', { method: 'GET' });
+    return { get, guess, tick, board, stats };
   };
 
   it('never sends server-only fields with the puzzle', () => {
@@ -236,5 +338,78 @@ describe('mock server (api.md shapes and rules)', () => {
       play: { status: 'new' },
     });
     expect(loggedOut.guess('m2').status).toBe(401);
+  });
+
+  it('ranks the player on the leaderboard once they finish', () => {
+    const { get, guess, tick, board } = setup();
+    get();
+    const before = board().body;
+    if (!isLeaderboardResponse(before)) throw new Error('bad shape');
+    expect(before.me).toBeNull();
+    expect(before.top).toHaveLength(10);
+    expect(before.totalPlayers).toBe(SAMPLE_PLAYERS.length);
+
+    guess('m2');
+    tick(48_210);
+    guess('m7');
+    const after = board().body;
+    if (!isLeaderboardResponse(after)) throw new Error('bad shape');
+    // Four 3-pointers, then typo_hunter (2 pts, 27.5 s), then us (2 pts, 48.2 s).
+    expect(after.me).toEqual({
+      rank: 6,
+      username: 'some_redditor',
+      score: 2,
+      solveMs: 48_210,
+    });
+    expect(after.totalPlayers).toBe(SAMPLE_PLAYERS.length + 1);
+    const ranks = after.top.map((e) => e.rank);
+    expect(ranks).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    for (let i = 1; i < after.top.length; i++) {
+      const a = after.top[i - 1];
+      const b = after.top[i];
+      if (a === undefined || b === undefined) continue;
+      expect(
+        a.score > b.score || (a.score === b.score && a.solveMs <= b.solveMs)
+      ).toBe(true);
+    }
+  });
+
+  it('reports stats that add up', () => {
+    const { get, guess, stats } = setup();
+    get();
+    guess('m7');
+    const raw = stats().body;
+    if (!isStatsResponse(raw)) throw new Error('bad shape');
+    const { counts, totalPlayers } = raw;
+    expect(counts.guess1 + counts.guess2 + counts.guess3 + counts.missed).toBe(
+      totalPlayers
+    );
+    expect(counts.guess1).toBe(5); // four sample players + us
+    expect(raw.percents.guess1).toBe(Math.round((5 * 100) / totalPlayers));
+  });
+
+  it('handles nobody else playing and a flaky first load', () => {
+    const solo = setup(true, { others: [] });
+    const empty = solo.stats().body;
+    if (!isStatsResponse(empty)) throw new Error('bad shape');
+    expect(empty.totalPlayers).toBe(0);
+    expect(empty.percents).toEqual({
+      guess1: 0,
+      guess2: 0,
+      guess3: 0,
+      missed: 0,
+    });
+
+    const flaky = setup(true, { failFirstBoards: true });
+    expect(flaky.board().status).toBe(500);
+    expect(flaky.stats().status).toBe(500);
+    expect(flaky.board().status).toBe(200);
+    expect(flaky.stats().status).toBe(200);
+
+    const none = setup(true, { puzzle: null });
+    expect(none.board()).toMatchObject({
+      status: 404,
+      body: { code: 'no_puzzle' },
+    });
   });
 });

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { MAX_GUESSES } from '../shared/game';
 import type { PlayState } from '../shared/types';
 import { isRoundOver, type Notice } from './helpers';
+import { Spinner } from './Spinner';
 
 type GuessBarProps = {
   play: PlayState;
@@ -10,6 +11,9 @@ type GuessBarProps = {
   selectedName: string | null;
   pending: boolean;
   notice: Notice | null;
+  /** True while the chat is still playing in. */
+  playingIn: boolean;
+  onSkip: () => void;
   onCancel: () => void;
   onConfirm: () => void;
   onLogin: () => void;
@@ -46,6 +50,8 @@ export const GuessBar = ({
   selectedName,
   pending,
   notice,
+  playingIn,
+  onSkip,
   onCancel,
   onConfirm,
   onLogin,
@@ -58,7 +64,7 @@ export const GuessBar = ({
     const found = play.status === 'found';
     return (
       <footer className={shell}>
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex animate-rise items-center justify-between gap-3 [animation-delay:700ms]">
           <p className="min-w-0 text-sm font-semibold">
             {found
               ? `✅ Found it on guess ${play.guesses.length}`
@@ -66,6 +72,25 @@ export const GuessBar = ({
           </p>
           <button type="button" onClick={onShowResult} className={primary}>
             See result
+          </button>
+        </div>
+      </footer>
+    );
+  }
+
+  if (playingIn) {
+    return (
+      <footer className={shell}>
+        <div className="flex items-center justify-between gap-3">
+          <p className="min-w-0 text-sm text-muted" role="status">
+            The group chat is loading in…
+          </p>
+          <button
+            type="button"
+            onClick={onSkip}
+            className={`${secondary} h-9 shrink-0 px-4 text-sm`}
+          >
+            Show all ⏭
           </button>
         </div>
       </footer>
@@ -121,9 +146,15 @@ export const GuessBar = ({
               type="button"
               onClick={onConfirm}
               disabled={pending}
-              className={`${primary} flex-[2]`}
+              className={`${primary} flex flex-[2] items-center justify-center gap-2`}
             >
-              {pending ? 'Checking…' : 'Accuse 🕵️'}
+              {pending ? (
+                <>
+                  <Spinner /> Checking…
+                </>
+              ) : (
+                'Accuse 🕵️'
+              )}
             </button>
           ) : (
             <button

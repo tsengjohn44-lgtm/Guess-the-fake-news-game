@@ -7,11 +7,15 @@ import type {
   ErrorResponse,
   GuessRequest,
   GuessResponse,
+  LeaderboardEntry,
+  LeaderboardResponse,
+  Outcome,
   PlayState,
   PlayStatus,
   PublicPuzzle,
   PuzzleResponse,
   Reveal,
+  StatsResponse,
 } from '../shared/types';
 
 export type ApiResult<T> =
@@ -107,6 +111,35 @@ export const isGuessResponse = (v: unknown): v is GuessResponse =>
   isPlayState(v.play) &&
   typeof v.streak === 'number';
 
+const isLeaderboardEntry = (v: unknown): v is LeaderboardEntry =>
+  isRecord(v) &&
+  typeof v.rank === 'number' &&
+  typeof v.username === 'string' &&
+  typeof v.score === 'number' &&
+  typeof v.solveMs === 'number';
+
+export const isLeaderboardResponse = (v: unknown): v is LeaderboardResponse =>
+  isRecord(v) &&
+  v.type === 'leaderboard' &&
+  typeof v.date === 'string' &&
+  Array.isArray(v.top) &&
+  v.top.every(isLeaderboardEntry) &&
+  (v.me === null || isLeaderboardEntry(v.me)) &&
+  typeof v.totalPlayers === 'number';
+
+const OUTCOMES: readonly Outcome[] = ['guess1', 'guess2', 'guess3', 'missed'];
+
+const isOutcomeNumbers = (v: unknown): v is Record<Outcome, number> =>
+  isRecord(v) && OUTCOMES.every((o) => typeof v[o] === 'number');
+
+export const isStatsResponse = (v: unknown): v is StatsResponse =>
+  isRecord(v) &&
+  v.type === 'stats' &&
+  typeof v.date === 'string' &&
+  typeof v.totalPlayers === 'number' &&
+  isOutcomeNumbers(v.counts) &&
+  isOutcomeNumbers(v.percents);
+
 export const isErrorResponse = (v: unknown): v is ErrorResponse =>
   isRecord(v) &&
   v.type === 'error' &&
@@ -174,13 +207,20 @@ const call = async <T>(
   }
 };
 
+const get = <T>(path: string, guard: (v: unknown) => v is T) =>
+  call(path, { method: 'GET', headers: { Accept: 'application/json' } }, guard);
+
 /** GET /api/puzzle */
 export const getPuzzle = (): Promise<ApiResult<PuzzleResponse>> =>
-  call(
-    '/api/puzzle',
-    { method: 'GET', headers: { Accept: 'application/json' } },
-    isPuzzleResponse
-  );
+  get('/api/puzzle', isPuzzleResponse);
+
+/** GET /api/leaderboard. Only call it after the round is over. */
+export const getLeaderboard = (): Promise<ApiResult<LeaderboardResponse>> =>
+  get('/api/leaderboard', isLeaderboardResponse);
+
+/** GET /api/stats. Only call it after the round is over. */
+export const getStats = (): Promise<ApiResult<StatsResponse>> =>
+  get('/api/stats', isStatsResponse);
 
 /** POST /api/guess */
 export const sendGuess = (

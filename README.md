@@ -4,14 +4,11 @@
 
 Built on [Devvit Web](https://developers.reddit.com/docs) for Reddit's *Game of the Day* hackathon.
 
-<!-- SCREENSHOT: add docs/screenshot.png from the playtest (phone width, mid-round) and uncomment the next line.
-![A Spot the Fake group chat mid-round, with one bubble cleared after a wrong guess](docs/screenshot.png)
--->
+<!-- TODO(Jonathan): docs/screenshot.png is a placeholder. Overwrite it with a real playtest screenshot (phone width, mid-round), keeping the same file name. -->
+<img src="docs/screenshot.png" alt="Spot the Fake: a group chat mid-round on a phone" width="300">
 
-<!-- LINKS: fill in before submitting.
-- Demo post: https://www.reddit.com/r/guess_da_fake_new_dev/comments/...
-- App listing: https://developers.reddit.com/apps/guess-da-fake-news
--->
+**Play it:** [r/guess_da_fake_new_dev](https://www.reddit.com/r/guess_da_fake_new_dev/) is the playtest subreddit, and the app posts a new puzzle there every day.
+<!-- TODO(Jonathan): once the demo post is up, link it here too: https://www.reddit.com/r/guess_da_fake_new_dev/comments/... -->
 
 ## How to play
 
@@ -49,18 +46,27 @@ Tap any character to see their bio and texting style. The types rotate through t
   - a hint or the explanation is empty.
 
   It also catches fairness slips that would create a second provable fake, such as a clock that runs backwards, or a message from someone who already left the chat. `npm run validate:puzzles -- --full` also requires a puzzle for every date from Dec 7 to Dec 20.
-<!-- VERIFY before submitting: the next two bullets describe the server lane's M3 work (daily.ts). Delete or reword them if they aren't merged. -->
-- **Daily post.** A scheduled job posts the day's puzzle at 00:00 UTC. Moderators also get a **"Post today's puzzle"** menu item as a manual fallback. Both check a Redis guard, so a date is never posted twice.
-- **Old posts stay on topic.** Each post remembers its own date, so its comments keep discussing that day's chat.
+- **Old posts stay on topic.** Each post stores its date (`postData: { date }`), so an old post keeps showing its own chat and its comments keep discussing that day.
 - **When the bank runs out,** players see a friendly "New puzzle tomorrow!" screen, not an error.
+
+### How the daily post works
+
+The app posts each day's puzzle by itself. Three paths call the same function (`postDailyPuzzle` in `src/server/daily.ts`), so they all follow the same rules.
+
+- **Hourly scheduler.** The `daily-post` task in `devvit.json` runs at the top of every hour (cron `0 * * * *`). Each run works out the current UTC date and posts that date's puzzle as "Spot the Fake #N: Title". The first run after 00:00 UTC creates the post, and the other 23 see it's already posted and skip. A run that fires up to 10 minutes early, just before midnight, counts as the new day.
+- **Why hourly instead of once a day.** If Reddit refuses a post, the run releases its claim and the next hour tries again, so one failed run doesn't cost a whole day's puzzle.
+- **Mod fallback.** Moderators can choose **Post today's puzzle** from the subreddit menu to post today's puzzle by hand.
+- **On install.** Installing the app posts today's puzzle right away, so a new subreddit doesn't wait until midnight.
+- **Never posted twice.** Before posting, every path claims `posted:{date}` in Redis with an atomic set-if-absent, and only one caller can win it. The others report "already posted", or "busy" while the post is still being created. If a claim has been stuck for more than 3 minutes, one later run may take it over.
+- **No puzzle, no post.** If the bank has nothing for a date, the scheduler logs an error and doesn't post.
 
 ## Reddit features
 
-<!-- VERIFY before submitting: the leaderboard and stats routes (GET /api/leaderboard, GET /api/stats) and the posted-date guard aren't merged yet. If they don't ship, remove them here, in the Redis line under Tech, and from the route table. -->
 - **One scored play per person per day.** Progress is saved on the server, so refreshing mid-round doesn't reset it.
 - **Streaks** count the days in a row you finished a puzzle.
 - **Daily leaderboard** (score, then fastest solve) and **"what % found it" stats** appear after your round.
-- **Spoiler-free share text**, and the post's comments become the spoiler discussion.
+- **Spoiler-free share text** to copy into the comments, which become the spoiler discussion.
+- **Reddit in-jokes.** Several chats nod to classic Reddit memes, like "Username Checks Out" and "Instructions Unclear", and the reveal names the meme.
 
 ## Tech
 
@@ -87,7 +93,7 @@ npm run dev          # devvit playtest: installs to r/guess_da_fake_new_dev, rei
 npm run check        # typecheck, lint, tests, puzzle validator, client import guard
 ```
 
-To playtest somewhere else, run `npx devvit playtest your_subreddit` with a test subreddit you moderate (fewer than 200 members), or change `dev.subreddit` in `devvit.json`. Then create a post from the subreddit's mod menu. `npm run deploy` runs every check and then uploads with `devvit upload`.
+To playtest somewhere else, run `npx devvit playtest your_subreddit` with a test subreddit you moderate (fewer than 200 members), or change `dev.subreddit` in `devvit.json`. Installing the app posts today's puzzle. After that, the subreddit's mod menu has **Post today's puzzle**, plus **Create a new post** for throwaway test posts (it skips the once-per-day guard). `npm run deploy` runs every check and then uploads with `devvit upload`.
 
 ### Writing a puzzle
 
@@ -103,4 +109,3 @@ Add an entry to `content/puzzles.json` (the shape is `Puzzle` in `src/shared/typ
 Made by Jonathan ([@tsengjohn44-lgtm](https://github.com/tsengjohn44-lgtm)) for Reddit's Game of the Day hackathon. MIT licensed (see [LICENSE](LICENSE)).
 
 **AI tools:** the app was built with [Claude Code](https://claude.com/claude-code).
-<!-- VERIFY before submitting: the line above is true only once every box in content/REVIEW.md is ticked. -->
